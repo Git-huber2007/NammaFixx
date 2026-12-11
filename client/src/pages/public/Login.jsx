@@ -2,7 +2,20 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { motion } from 'motion/react';
-import { ShieldCheck, Clock, MapPin, ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  BarChart3,
+  CheckCircle2,
+  Clock,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  MapPin,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getRoleHomePath } from '../../utils/rolePath';
 import ErrorBoundary from '../../components/ErrorBoundary';
@@ -10,20 +23,33 @@ import BengaluruSkyline from '../../components/BengaluruSkyline';
 import FactRotator from '../../components/FactRotator';
 
 const DEMO_ACCOUNTS = [
-  { label: 'Citizen', roleHint: 'Report & track', email: 'asha@nammafix.in', password: 'Password@123' },
   {
+    id: 'citizen',
+    label: 'Citizen',
+    roleHint: 'Report & upvote',
+    email: 'asha@nammafix.in',
+    password: 'Password@123',
+  },
+  {
+    id: 'officer',
     label: 'Officer',
     roleHint: 'Koramangala ward',
     email: 'officer.koramangala@nammafix.in',
     password: 'Password@123',
   },
-  { label: 'Admin', roleHint: 'Citywide SLA', email: 'admin@nammafix.in', password: 'Password@123' },
+  {
+    id: 'admin',
+    label: 'Admin',
+    roleHint: 'Citywide SLA',
+    email: 'admin@nammafix.in',
+    password: 'Password@123',
+  },
 ];
 
-const ROLE_PILLARS = [
-  { icon: MapPin, label: 'Citizen', desc: 'Geo-pin issues & upvote nearby' },
-  { icon: Clock, label: 'Ward Officer', desc: '24–96h SLA + proof-of-fix' },
-  { icon: ShieldCheck, label: 'Admin', desc: 'Auto-escalation & ward audit' },
+const PIPELINE_STEPS = [
+  { icon: MapPin, title: 'Geo-Pin & Photo', sub: '50m duplicate check' },
+  { icon: Clock, title: '24–96h Ward SLA', sub: 'Auto-assigned officer' },
+  { icon: ShieldCheck, title: 'Proof of Fix', sub: 'After-photo + rating' },
 ];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -93,45 +119,72 @@ export default function Login() {
   const fillDemo = (account) => {
     setEmail(account.email);
     setPassword(account.password);
-    setActiveDemo(account.label);
+    setActiveDemo(account.id);
     setFieldErrors({ email: '', password: '' });
     setFormError('');
   };
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] grid lg:grid-cols-[54%_46%] bg-paper">
+    <div className="min-h-[calc(100vh-3.5rem)] grid lg:grid-cols-[52%_48%] bg-paper">
+      {/* Left Visual Storytelling & Live Dispatch Panel */}
       <section
         aria-label="NammaFix Bengaluru visual panel"
-        className="relative overflow-hidden h-44 lg:h-auto flex flex-col justify-between px-5 py-4 lg:p-12 border-b lg:border-b-0 lg:border-r border-[var(--rule)]"
+        className="relative overflow-hidden min-h-[11.5rem] lg:min-h-full flex flex-col justify-between px-6 py-5 lg:p-12 border-b lg:border-b-0 lg:border-r border-[var(--rule)]"
       >
         <ErrorBoundary fallback={null}>
           <BengaluruSkyline variant="night" />
         </ErrorBoundary>
 
-        <div className="relative z-20 flex flex-col gap-2">
-          <span className="font-mono-label text-amber-300">080 · BENGALURU CIVIC PORTAL</span>
-          <p className="font-display text-xl lg:text-3xl font-semibold text-white leading-tight">
-            Report it. Track it. Get it fixed.
-          </p>
-          <p className="hidden sm:block text-sm text-amber-200/95">
-            ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಜವಾಬ್ದಾರಿ
+        {/* Subtle warm editorial radial highlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#e8481f]/20 blur-3xl z-10"
+        />
+
+        <div className="relative z-20 flex flex-col gap-2.5 max-w-lg">
+          <div className="inline-flex items-center gap-2 w-fit px-2.5 py-1 border border-amber-300/30 bg-black/40 backdrop-blur-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-mono-label text-[10px] text-amber-200 tracking-widest">
+              080 · BENGALURU CIVIC DISPATCH
+            </span>
+          </div>
+          <h2 className="font-display text-2xl lg:text-4xl font-semibold text-white leading-[1.12] tracking-tight">
+            Every pothole &amp; streetlight gets an owner, a deadline, and proof.
+          </h2>
+          <p className="hidden sm:block text-sm text-amber-200/90 font-medium">
+            ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಜವಾಬ್ದಾರಿ — Our Bengaluru, our responsibility
           </p>
         </div>
 
-        <div className="hidden lg:flex flex-col gap-5 relative z-20 mb-8">
-          <div className="grid grid-cols-3 gap-2.5">
-            {ROLE_PILLARS.map(({ icon: Icon, label, desc }) => (
-              <div
-                key={label}
-                className="border border-white/15 bg-black/35 backdrop-blur-sm p-3 text-white"
-              >
-                <div className="flex items-center gap-1.5 font-mono-label text-[10px] text-amber-300">
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{label}</span>
-                </div>
-                <p className="text-xs text-white/80 mt-1 leading-snug">{desc}</p>
+        {/* Live Dispatch Preview Card + 3-Step Accountability Strip (Desktop) */}
+        <div className="hidden lg:flex flex-col gap-4 relative z-20 mb-8 max-w-xl">
+          <div className="border border-white/15 bg-[#12100d]/75 backdrop-blur-md p-4 text-white shadow-2xl">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[11px] px-2 py-0.5 bg-[#e8481f] text-white font-semibold">
+                  NF-2026-000142
+                </span>
+                <span className="font-mono-label text-[10px] text-white/70">
+                  WARD #151 · KORAMANGALA
+                </span>
               </div>
-            ))}
+              <span className="inline-flex items-center gap-1 font-mono-label text-[10px] text-emerald-300">
+                <CheckCircle2 className="w-3.5 h-3.5" /> SLA ON TRACK · 18H LEFT
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5 pt-3">
+              {PIPELINE_STEPS.map(({ icon: Icon, title, sub }, idx) => (
+                <div key={title} className="bg-white/5 border border-white/10 p-2.5">
+                  <div className="flex items-center justify-between text-amber-300 mb-1">
+                    <Icon className="w-3.5 h-3.5" />
+                    <span className="font-mono text-[10px] text-white/40">0{idx + 1}</span>
+                  </div>
+                  <p className="text-xs font-semibold text-white">{title}</p>
+                  <p className="text-[11px] text-white/65 mt-0.5 leading-snug">{sub}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           <ErrorBoundary fallback={null}>
@@ -140,50 +193,78 @@ export default function Login() {
         </div>
       </section>
 
-      <main className="flex flex-col items-center justify-center px-4 py-8 sm:px-8 bg-specimen-grid">
+      {/* Right Auth Workspace */}
+      <main className="relative flex flex-col items-center justify-center px-4 py-8 sm:px-10 bg-specimen-grid">
         <motion.div
-          key={shakeTick === 0 ? 'login-card' : undefined}
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={
             shakeTick > 0
-              ? { opacity: 1, y: 0, x: [0, -6, 5, -3, 2, 0] }
+              ? { opacity: 1, y: 0, x: [0, -7, 6, -4, 3, 0] }
               : { opacity: 1, y: 0 }
           }
           transition={
             shakeTick > 0
               ? { duration: 0.36, ease: 'easeInOut' }
-              : { duration: 0.35, ease: [0.16, 1, 0.3, 1] }
+              : { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
           }
-          className="w-full max-w-md mi-surface p-6 sm:p-8 shadow-sm"
+          className="relative w-full max-w-[27.5rem] mi-surface p-6 sm:p-8 shadow-[0_24px_60px_-20px_rgba(23,20,15,0.18)]"
         >
-          <div className="flex items-center justify-between gap-2">
-            <p className="font-mono-label text-accent-ink">01 / AUTHENTICATION</p>
-            <span className="font-mono-label text-[10px] text-ink-3">HTTPONLY JWT</span>
+          {/* Editorial top accent bar */}
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#e8481f] via-[#d97706] to-[#0f766e]" />
+
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <span className="inline-flex items-center gap-1.5 font-mono-label text-accent-ink">
+              <Sparkles className="w-3 h-3" /> 01 / PORTAL SIGN IN
+            </span>
+            <span className="font-mono-label text-[10px] px-2 py-0.5 border border-[var(--rule)] text-ink-3">
+              HTTPONLY JWT
+            </span>
           </div>
-          <h1 className="font-display text-2xl font-semibold text-ink mt-1">Sign in to NammaFix</h1>
+
+          <h1 className="font-display text-3xl font-semibold text-ink mt-2 tracking-tight">
+            Welcome back
+          </h1>
           <p className="mt-1 text-sm text-ink-2">
-            Access your ward queue, report potholes, or verify proof-of-fix photos.
+            Sign in as a citizen, ward officer, or BBMP admin.
           </p>
 
           {isDemo && (
-            <div className="mt-4 mi-surface-2 p-3">
-              <p className="font-mono-label text-ink-2 mb-2">Demo Quick Fill</p>
-              <div className="grid grid-cols-3 gap-2">
+            <div className="mt-5">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="font-mono-label text-[10px] text-ink-3">
+                  DEMO QUICK FILL (1-CLICK)
+                </span>
+                {activeDemo && (
+                  <span className="font-mono-label text-[10px] text-accent-ink">
+                    READY TO SIGN IN
+                  </span>
+                )}
+              </div>
+              <div className="grid grid-cols-3 p-1 bg-paper-2 border border-[var(--rule)] gap-1">
                 {DEMO_ACCOUNTS.map((acc) => {
-                  const selected = activeDemo === acc.label;
+                  const selected = activeDemo === acc.id;
                   return (
                     <button
-                      key={acc.label}
+                      key={acc.id}
                       type="button"
                       onClick={() => fillDemo(acc)}
-                      className={`px-2.5 py-2 text-left border transition ${
-                        selected
-                          ? 'border-[var(--accent)] bg-[var(--accent)]/10 text-ink'
-                          : 'border-[var(--rule)] hover:border-[var(--rule-strong)] text-ink-2 hover:text-ink'
+                      className={`relative px-2 py-2 text-center transition-colors ${
+                        selected ? 'text-white' : 'text-ink-2 hover:text-ink'
                       }`}
                     >
-                      <span className="block text-xs font-semibold">{acc.label}</span>
-                      <span className="block font-mono-label text-[9px] text-ink-3 mt-0.5 truncate">
+                      {selected && (
+                        <motion.span
+                          layoutId="demoRolePill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 bg-ink"
+                        />
+                      )}
+                      <span className="relative z-10 block text-xs font-semibold">{acc.label}</span>
+                      <span
+                        className={`relative z-10 block font-mono-label text-[9px] mt-0.5 truncate ${
+                          selected ? 'text-white/75' : 'text-ink-3'
+                        }`}
+                      >
                         {acc.roleHint}
                       </span>
                     </button>
@@ -196,42 +277,48 @@ export default function Login() {
           {formError && (
             <div
               role="alert"
-              className="mt-4 border border-red-600/40 bg-red-600/10 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:text-red-400"
+              className="mt-4 border-l-2 border-red-600 bg-red-600/10 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:text-red-400"
             >
               {formError}
             </div>
           )}
 
           <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+            {/* Floating-label Email */}
             <div>
-              <label htmlFor="login-email" className="block font-mono-label text-ink-2">
-                Email
-              </label>
-              <input
-                id="login-email"
-                type="email"
-                autoFocus
-                autoComplete="email"
-                aria-invalid={Boolean(fieldErrors.email)}
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  setActiveDemo('');
-                  if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
-                }}
-                placeholder="you@example.com"
-                className="mt-1.5 w-full px-3.5 py-2.5 text-sm mi-input"
-              />
+              <div className="relative">
+                <Mail className="w-4 h-4 text-ink-3 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="login-email"
+                  type="email"
+                  autoFocus
+                  autoComplete="email"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setActiveDemo('');
+                    if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
+                  }}
+                  placeholder=" "
+                  className="peer w-full pl-10 pr-3.5 pt-5 pb-2 text-sm mi-input"
+                />
+                <label
+                  htmlFor="login-email"
+                  className="pointer-events-none absolute left-10 top-1.5 font-mono-label text-[10px] text-ink-3 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-xs peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-accent-ink"
+                >
+                  Email Address
+                </label>
+              </div>
               {fieldErrors.email && (
                 <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>
               )}
             </div>
 
+            {/* Floating-label Password */}
             <div>
-              <label htmlFor="login-password" className="block font-mono-label text-ink-2">
-                Password
-              </label>
-              <div className="relative mt-1.5">
+              <div className="relative">
+                <Lock className="w-4 h-4 text-ink-3 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
@@ -242,15 +329,22 @@ export default function Login() {
                     setPassword(e.target.value);
                     if (fieldErrors.password) setFieldErrors((p) => ({ ...p, password: '' }));
                   }}
-                  placeholder="••••••••"
-                  className="w-full px-3.5 py-2.5 pr-16 text-sm mi-input"
+                  placeholder=" "
+                  className="peer w-full pl-10 pr-12 pt-5 pb-2 text-sm mi-input"
                 />
+                <label
+                  htmlFor="login-password"
+                  className="pointer-events-none absolute left-10 top-1.5 font-mono-label text-[10px] text-ink-3 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-xs peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-accent-ink"
+                >
+                  Password
+                </label>
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute inset-y-0 right-0 px-3 font-mono-label text-ink-3 hover:text-ink"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute inset-y-0 right-0 px-3 text-ink-3 hover:text-ink transition-colors"
                 >
-                  {showPassword ? 'Hide' : 'Show'}
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {fieldErrors.password && (
@@ -301,35 +395,43 @@ export default function Login() {
                   }}
                 />
               </svg>
-              <span className="text-sm text-ink-2">Remember me for 7 days</span>
+              <span className="text-sm text-ink-2">Keep me signed in for 7 days</span>
             </label>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 text-sm font-medium mi-btn-primary disabled:opacity-50"
+              className="group w-full py-3 text-sm font-semibold mi-btn-primary inline-flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              {submitting ? 'Signing in...' : 'Sign in'}
+              <span>{submitting ? 'Signing in...' : 'Sign in to dashboard'}</span>
+              {!submitting && (
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              )}
             </button>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-[var(--rule)] space-y-2.5 text-center text-sm">
-            <p className="text-ink-2">
-              New here?{' '}
+          <div className="mt-6 pt-5 border-t border-[var(--rule)] space-y-3">
+            <p className="text-center text-sm text-ink-2">
+              New citizen?{' '}
               <Link to="/register" className="font-semibold text-accent-ink hover:underline">
-                Create a citizen account
+                Create free account
               </Link>
             </p>
-            <Link
-              to="/track"
-              className="inline-flex items-center justify-center gap-1.5 font-mono-label text-xs text-ink-2 hover:text-accent-ink transition-colors"
-            >
-              <span>Just checking a complaint? Track by Ticket ID</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <p className="font-mono-label text-[10px] text-ink-3">
-              Ward officers receive credentials from the BBMP Admin.
-            </p>
+
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                to="/track"
+                className="flex items-center justify-center gap-1.5 py-2 px-2.5 border border-[var(--rule)] hover:bg-paper-2 font-mono-label text-[10px] text-ink-2 hover:text-ink transition-colors"
+              >
+                <Search className="w-3 h-3" /> Track Ticket
+              </Link>
+              <Link
+                to="/scorecard"
+                className="flex items-center justify-center gap-1.5 py-2 px-2.5 border border-[var(--rule)] hover:bg-paper-2 font-mono-label text-[10px] text-ink-2 hover:text-ink transition-colors"
+              >
+                <BarChart3 className="w-3 h-3" /> Ward Scorecard
+              </Link>
+            </div>
           </div>
         </motion.div>
       </main>
