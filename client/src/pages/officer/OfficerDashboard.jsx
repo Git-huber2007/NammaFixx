@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { getComplaintsApi } from '../../api/complaints.api';
 import { getOfficerStatsApi } from '../../api/officer.api';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import DashboardShell from '../../components/DashboardShell';
 import ComplaintCard from '../../components/ComplaintCard';
 import EmptyState from '../../components/EmptyState';
@@ -11,6 +14,7 @@ import Pagination from '../../components/Pagination';
 
 export default function OfficerDashboard() {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [data, setData] = useState({ items: [], total: 0, page: 1, pages: 1 });
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -38,12 +42,37 @@ export default function OfficerDashboard() {
       .finally(() => setLoading(false));
   }, [page, status, search]);
 
+  const urgentTicket = data.items.find((c) => {
+    if (!c.slaDeadline || ['RESOLVED', 'CLOSED', 'REJECTED'].includes(c.status)) return false;
+    const msLeft = new Date(c.slaDeadline).getTime() - Date.now();
+    return msLeft <= 4 * 60 * 60 * 1000;
+  });
+
   return (
     <DashboardShell
-      tag="WARD OFFICER QUEUE"
-      title="Ward Priority Queue"
+      tag={t('officer_tag')}
+      title={t('officer_title')}
       subtitle={`Namaskara, ${user?.name}. Complaints in your ward sorted by priority score (${data.total} total).`}
     >
+      {urgentTicket && (
+        <div className="border-l-4 border-[var(--accent)] mi-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-accent-ink shrink-0 mt-0.5" />
+            <div>
+              <span className="font-mono-label text-[10px] text-accent-ink block">
+                URGENT SLA DIGEST · {urgentTicket.ticketId}
+              </span>
+              <p className="text-sm font-semibold text-ink">{urgentTicket.title}</p>
+            </div>
+          </div>
+          <Link
+            to={`/officer/complaints/${urgentTicket._id}`}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-primary shrink-0"
+          >
+            Resolve / Update <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      )}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="mi-surface p-4">

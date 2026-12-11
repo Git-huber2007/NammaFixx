@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import { Download } from 'lucide-react';
 import { getComplaintsApi } from '../../api/complaints.api';
+import { downloadCsv } from '../../utils/csvExport';
 import DashboardShell from '../../components/DashboardShell';
 import ComplaintCard from '../../components/ComplaintCard';
 import ComplaintMap from '../../components/ComplaintMap';
@@ -24,19 +26,47 @@ export default function AllComplaints() {
       .finally(() => setLoading(false));
   }, [page, status, search]);
 
+  const handleExportCsv = () => {
+    downloadCsv(
+      'nammafix-all-complaints.csv',
+      ['Ticket ID', 'Title', 'Category', 'Ward', 'Status', 'Escalation', 'Upvotes', 'Created At'],
+      data.items.map((c) => [
+        c.ticketId,
+        c.title,
+        c.category,
+        c.ward ? `#${c.ward.number} ${c.ward.name}` : '',
+        c.status,
+        c.escalationLevel || 0,
+        c.upvoteCount || 0,
+        c.createdAt ? new Date(c.createdAt).toISOString() : '',
+      ])
+    );
+    toast.success('Complaints exported as CSV.');
+  };
+
   return (
     <DashboardShell
       tag="ADMIN REGISTRY"
       title={`All Complaints (${data.total})`}
       subtitle="Filter across every ward or toggle the live Bengaluru map view."
       actions={
-        <button
-          type="button"
-          onClick={() => setShowMap((prev) => !prev)}
-          className="px-4 py-2 text-xs font-medium mi-btn-secondary"
-        >
-          {showMap ? 'List View' : 'Map View'}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            disabled={data.items.length === 0}
+            onClick={handleExportCsv}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-secondary disabled:opacity-50"
+          >
+            <Download className="w-3.5 h-3.5" /> Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowMap((prev) => !prev)}
+            className="px-4 py-2 text-xs font-medium mi-btn-secondary"
+          >
+            {showMap ? 'List View' : 'Map View'}
+          </button>
+        </div>
       }
     >
       <div className="flex flex-col sm:flex-row gap-3">

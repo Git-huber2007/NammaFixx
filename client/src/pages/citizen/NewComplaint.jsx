@@ -6,6 +6,7 @@ import {
   getNearbyComplaintsApi,
   upvoteComplaintApi,
 } from '../../api/complaints.api';
+import { useLanguage } from '../../context/LanguageContext';
 import DashboardShell from '../../components/DashboardShell';
 import MapPicker from '../../components/MapPicker';
 import ImageUploader from '../../components/ImageUploader';
@@ -20,7 +21,41 @@ const CATEGORIES = [
   { value: 'OTHER', label: 'Other (96h SLA)' },
 ];
 
+const QUICK_TEMPLATES = [
+  {
+    label: 'Deep Pothole',
+    category: 'POTHOLE',
+    title: 'Deep pothole causing traffic hazard',
+    description: 'Large pothole on the main carriageway posing a risk to two-wheelers.',
+  },
+  {
+    label: 'Garbage Overflow',
+    category: 'GARBAGE',
+    title: 'Overflowing garbage bin on street corner',
+    description: 'Uncollected waste piling up and blocking the pedestrian footpath.',
+  },
+  {
+    label: 'Dark Streetlight',
+    category: 'STREETLIGHT',
+    title: 'Streetlight not working at night',
+    description: 'Pole light has been off for multiple nights, leaving the stretch dark.',
+  },
+  {
+    label: 'Water Pipe Leak',
+    category: 'WATER_LEAK',
+    title: 'Continuous drinking water pipe leakage',
+    description: 'Clean water leaking onto the road from a damaged supply line.',
+  },
+  {
+    label: 'Blocked Drain',
+    category: 'DRAINAGE',
+    title: 'Blocked stormwater drain causing waterlogging',
+    description: 'Clogged drain is overflowing onto the street.',
+  },
+];
+
 export default function NewComplaint() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -97,11 +132,36 @@ export default function NewComplaint() {
 
   return (
     <DashboardShell
-      tag="NEW REPORT"
-      title="Report a Civic Issue"
-      subtitle="Pin the location on the map — we will auto-assign it to the nearest Ward Officer."
+      tag={t('new_tag')}
+      title={t('new_title')}
+      subtitle={t('new_subtitle')}
     >
       <div className="max-w-3xl mi-surface p-6 sm:p-8">
+        <div className="mb-5 pb-4 border-b border-[var(--rule)]">
+          <span className="font-mono-label text-[10px] text-ink-3 block mb-2">
+            QUICK TEMPLATES (1-TAP FILL)
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_TEMPLATES.map((tpl) => (
+              <button
+                key={tpl.label}
+                type="button"
+                onClick={() =>
+                  setForm((prev) => ({
+                    ...prev,
+                    category: tpl.category,
+                    title: tpl.title,
+                    description: tpl.description,
+                  }))
+                }
+                className="px-3 py-1.5 text-xs font-medium mi-btn-secondary"
+              >
+                + {tpl.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label htmlFor="title" className="block font-mono-label text-ink-2 mb-1.5">

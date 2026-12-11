@@ -10,6 +10,8 @@ import SlaTimer from '../../components/SlaTimer';
 import Timeline from '../../components/Timeline';
 import Loader from '../../components/Loader';
 import BeforeAfterSlider from '../../components/BeforeAfterSlider';
+import ShareTicketActions from '../../components/ShareTicketActions';
+import TicketQrReceipt from '../../components/TicketQrReceipt';
 
 export default function TrackTicket() {
   const { t } = useLanguage();
@@ -124,6 +126,11 @@ export default function TrackTicket() {
                 <span className="font-mono-label text-[10px] text-ink-3 block">Upvotes</span>
                 <span className="font-mono font-medium text-ink">{complaint.upvoteCount || 0}</span>
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--rule)]">
+              <ShareTicketActions ticketId={complaint.ticketId} title={complaint.title} />
+              <TicketQrReceipt ticketId={complaint.ticketId} />
             </div>
 
             {complaint.images?.[0]?.url && complaint.resolutionImages?.[0]?.url && (

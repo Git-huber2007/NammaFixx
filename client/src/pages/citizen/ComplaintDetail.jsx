@@ -15,6 +15,8 @@ import MapPicker from '../../components/MapPicker';
 import Timeline from '../../components/Timeline';
 import CommentsSection from '../../components/CommentsSection';
 import BeforeAfterSlider from '../../components/BeforeAfterSlider';
+import ShareTicketActions from '../../components/ShareTicketActions';
+import TicketQrReceipt from '../../components/TicketQrReceipt';
 
 export default function ComplaintDetail() {
   const { id } = useParams();
@@ -139,6 +141,11 @@ export default function ComplaintDetail() {
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--rule)]">
+          <ShareTicketActions ticketId={complaint.ticketId} title={complaint.title} />
+          <TicketQrReceipt ticketId={complaint.ticketId} />
+        </div>
+
         {complaint.images?.[0]?.url && complaint.resolutionImages?.[0]?.url && (
           <div className="pt-4 border-t border-[var(--rule)]">
             <BeforeAfterSlider
@@ -175,12 +182,21 @@ export default function ComplaintDetail() {
             )}
             <div className="flex flex-wrap gap-3">
               {complaint.resolutionImages.map((img) => (
-                <a key={img.publicId} href={img.url} target="_blank" rel="noreferrer">
+                <a
+                  key={img.publicId}
+                  href={img.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block border border-accent bg-paper-2"
+                >
                   <img
                     src={img.url}
                     alt="Resolution proof"
-                    className="h-28 w-28 object-cover border border-accent"
+                    className="h-28 w-28 object-cover"
                   />
+                  <span className="block px-1.5 py-1 font-mono text-[9px] text-ink-2">
+                    VERIFIED · {complaint.resolvedAt ? new Date(complaint.resolvedAt).toLocaleDateString('en-IN') : 'ON-SITE'} · #{complaint.ward?.number}
+                  </span>
                 </a>
               ))}
             </div>

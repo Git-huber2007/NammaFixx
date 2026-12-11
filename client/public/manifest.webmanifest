@@ -1,0 +1,16 @@
+{
+  "name": "NammaFix — Bengaluru Civic Tracker",
+  "short_name": "NammaFix",
+  "description": "Report civic issues in Bengaluru, track ward SLA deadlines, and verify photo-backed fixes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#e8481f",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

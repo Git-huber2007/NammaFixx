@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import Navbar from './components/Navbar';
+import ShortcutHelpModal from './components/ShortcutHelpModal';
 import ProtectedRoute from './components/ProtectedRoute';
 import Landing from './pages/public/Landing';
 import Scorecard from './pages/public/Scorecard';
@@ -26,6 +27,7 @@ function App() {
     <div className="min-h-screen flex flex-col">
       <Toaster position="top-right" />
       <Navbar />
+      <ShortcutHelpModal />
       <main className="flex-1">
         <Routes>
             {/* Public routes */}
