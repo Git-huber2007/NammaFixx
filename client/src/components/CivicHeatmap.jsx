@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet';
 import { getPublicHeatmapApi } from '../api/public.api';
+import MapModeSwitcher, { MAP_MODES } from './MapModeSwitcher';
 
 function getHotspotColor(intensity) {
   if (intensity >= 0.75) return '#e8481f';
@@ -15,6 +16,8 @@ function getHotspotColor(intensity) {
 export default function CivicHeatmap({ title = 'Live Bengaluru Civic Heatmap' }) {
   const [points, setPoints] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [mapMode, setMapMode] = useState('street');
+  const activeTile = MAP_MODES[mapMode] || MAP_MODES.street;
 
   useEffect(() => {
     getPublicHeatmapApi()
@@ -32,7 +35,8 @@ export default function CivicHeatmap({ title = 'Live Bengaluru Civic Heatmap' })
             Active open issues across Bengaluru sized &amp; colored by priority intensity.
           </p>
         </div>
-        <div className="flex items-center gap-3 font-mono-label text-[10px] text-ink-2">
+        <div className="flex flex-wrap items-center gap-3 font-mono-label text-[10px] text-ink-2">
+          <MapModeSwitcher mode={mapMode} onChange={setMapMode} />
           <span className="inline-flex items-center gap-1">
             <span className="w-2.5 h-2.5 rounded-full bg-[#e8481f]" /> High Priority
           </span>
@@ -58,8 +62,9 @@ export default function CivicHeatmap({ title = 'Live Bengaluru Civic Heatmap' })
             scrollWheelZoom={false}
           >
             <TileLayer
-              attribution="&copy; OpenStreetMap contributors"
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              key={activeTile.id}
+              attribution={activeTile.attribution}
+              url={activeTile.url}
             />
             {points.map((pt) => {
               const color = getHotspotColor(pt.intensity);

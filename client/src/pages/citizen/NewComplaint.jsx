@@ -281,7 +281,12 @@ export default function NewComplaint() {
             <label className="block font-mono-label text-ink-2 mb-1.5">
               Pin Location on Map (click anywhere to move pin)
             </label>
-            <MapPicker lat={coords.lat} lng={coords.lng} onChange={setCoords} />
+            <MapPicker
+              lat={coords.lat}
+              lng={coords.lng}
+              onChange={setCoords}
+              onAddressResolve={(addr) => setForm((prev) => ({ ...prev, address: addr }))}
+            />
             <p className="mt-1.5 font-mono-label text-[10px] text-ink-3">
               Selected: {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)}
             </p>
