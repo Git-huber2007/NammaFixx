@@ -17,16 +17,10 @@ export const MAP_MODES = {
     url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
     attribution: '&copy; OpenTopoMap',
   },
-  dark: {
-    id: 'dark',
-    label: 'Dark',
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-  },
 };
 
 /**
- * Compact segmented switcher for Leaflet tile layers (Street / Satellite / Terrain / Dark).
+ * Compact segmented switcher for Leaflet tile layers (Street / Satellite / Terrain).
  */
 export default function MapModeSwitcher({ mode, onChange }) {
   return (
