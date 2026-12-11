@@ -273,6 +273,13 @@ async function seedDatabase() {
   }
 
   await Complaint.insertMany(complaintsToInsert);
+  await mongoose.connection.db
+    .collection('counters')
+    .updateOne(
+      { _id: `complaint_${year}` },
+      { $set: { seq: complaintsToInsert.length } },
+      { upsert: true }
+    );
 
   console.log(
     `[seed] Seeded ${wards.length} wards, 1 admin (${admin.email}), ${wards.length} officers, ${citizens.length} citizens, and ${complaintsToInsert.length} complaints.`
