@@ -182,6 +182,96 @@ async function seedDatabase() {
     });
   }
 
+  // Add 3 Koramangala (#151) showcase tickets for Officer Urgent SLA Digest, Community Priority & Before/After slider
+  const koramangala = wards.find((w) => w.number === 151);
+  if (koramangala) {
+    const kNow = new Date();
+    const [kLng, kLat] = koramangala.centroid.coordinates;
+    const beforeSvg =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360"><rect width="600" height="360" fill="#2c241e"/><circle cx="300" cy="190" r="85" fill="#14110e" stroke="#e8481f" stroke-width="6"/><text x="300" y="60" fill="#f4efe6" font-family="monospace" font-size="22" text-anchor="middle">BEFORE: KORAMANGALA 80FT RD</text></svg>'
+      );
+    const afterSvg =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360"><rect width="600" height="360" fill="#0f3d38"/><rect x="80" y="140" width="440" height="110" rx="8" fill="#1b5e55" stroke="#34d399" stroke-width="4"/><text x="300" y="60" fill="#f4efe6" font-family="monospace" font-size="22" text-anchor="middle">AFTER: REPAIRED &amp; VERIFIED</text></svg>'
+      );
+
+    complaintsToInsert.push(
+      {
+        ticketId: `NF-${year}-000041`,
+        title: 'Urgent deep pothole near Sony World Signal (Koramangala)',
+        description: 'Large crater on 80 Feet Road causing severe two-wheeler congestion.',
+        category: 'POTHOLE',
+        location: { type: 'Point', coordinates: [kLng, kLat] },
+        address: '80 Feet Road, Koramangala 4th Block, Bengaluru',
+        ward: koramangala._id,
+        createdBy: citizens[0]._id,
+        assignedTo: koramangala.officer,
+        status: 'ASSIGNED',
+        slaDeadline: new Date(kNow.getTime() + 2 * 60 * 60 * 1000),
+        upvoteCount: 6,
+        priorityScore: 12,
+        history: [
+          { status: 'SUBMITTED', note: 'Complaint submitted by citizen.', by: citizens[0]._id, role: 'citizen', at: kNow },
+          { status: 'ASSIGNED', note: 'Auto-assigned to Koramangala Ward Officer.', by: citizens[0]._id, role: 'system', at: kNow },
+        ],
+        createdAt: kNow,
+        updatedAt: kNow,
+      },
+      {
+        ticketId: `NF-${year}-000042`,
+        title: 'Overflowing waste point near Forum Mall (Koramangala)',
+        description: 'Morning waste collection missed; garbage spilling onto service road.',
+        category: 'GARBAGE',
+        location: { type: 'Point', coordinates: [kLng + 0.002, kLat + 0.001] },
+        address: 'Hosur Road, Koramangala, Bengaluru',
+        ward: koramangala._id,
+        createdBy: citizens[1]._id,
+        assignedTo: koramangala.officer,
+        status: 'IN_PROGRESS',
+        slaDeadline: new Date(kNow.getTime() + 18 * 60 * 60 * 1000),
+        upvoteCount: 3,
+        priorityScore: 6,
+        history: [
+          { status: 'SUBMITTED', note: 'Complaint submitted by citizen.', by: citizens[1]._id, role: 'citizen', at: kNow },
+          { status: 'ASSIGNED', note: 'Auto-assigned to Koramangala Ward Officer.', by: citizens[1]._id, role: 'system', at: kNow },
+          { status: 'IN_PROGRESS', note: 'Compactor vehicle dispatched.', by: koramangala.officer, role: 'officer', at: kNow },
+        ],
+        createdAt: kNow,
+        updatedAt: kNow,
+      },
+      {
+        ticketId: `NF-${year}-000043`,
+        title: 'Dark streetlight stretch fixed near BDA Complex (Koramangala)',
+        description: 'Three consecutive LED poles were out along 3rd Block park lane.',
+        category: 'STREETLIGHT',
+        location: { type: 'Point', coordinates: [kLng - 0.002, kLat - 0.001] },
+        address: '3rd Block, Koramangala, Bengaluru',
+        ward: koramangala._id,
+        createdBy: citizens[0]._id,
+        assignedTo: koramangala.officer,
+        status: 'RESOLVED',
+        slaDeadline: new Date(kNow.getTime() + 24 * 60 * 60 * 1000),
+        upvoteCount: 5,
+        priorityScore: 10,
+        images: [{ url: beforeSvg, publicId: 'demo-before-43' }],
+        resolutionImages: [{ url: afterSvg, publicId: 'demo-after-43' }],
+        resolutionNote: 'Replaced faulty LED driver & verified illumination on-site.',
+        resolvedAt: kNow,
+        history: [
+          { status: 'SUBMITTED', note: 'Complaint submitted by citizen.', by: citizens[0]._id, role: 'citizen', at: kNow },
+          { status: 'ASSIGNED', note: 'Auto-assigned to Koramangala Ward Officer.', by: citizens[0]._id, role: 'system', at: kNow },
+          { status: 'IN_PROGRESS', note: 'Electrical team inspecting feeder.', by: koramangala.officer, role: 'officer', at: kNow },
+          { status: 'RESOLVED', note: 'Replaced faulty LED driver & verified illumination on-site.', by: koramangala.officer, role: 'officer', at: kNow },
+        ],
+        createdAt: kNow,
+        updatedAt: kNow,
+      }
+    );
+  }
+
   await Complaint.insertMany(complaintsToInsert);
 
   console.log(

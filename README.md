@@ -72,8 +72,17 @@ All seeded accounts use password: **`Password@123`**
 | Role | Email | Notes |
 |---|---|---|
 | **Admin** | `admin@nammafix.in` | Full analytics, wards, officers, escalated queue |
-| **Ward Officer (Koramangala)** | `officer.koramangala@nammafix.in` | Own ward queue (`officer.<ward>@nammafix.in` for all 10 wards) |
+| **Ward Officer (Koramangala)** | `officer.koramangala@nammafix.in` | Own ward queue (`officer.<ward>@nammafix.in` for all 198 wards) |
 | **Citizen** | `asha@nammafix.in` | Also `karthik@nammafix.in`, `meera@nammafix.in`, `rohan@nammafix.in`, `divya@nammafix.in` |
+
+---
+
+## Key Features Implemented
+- **198-Ward Auto-Assignment & Geospatial Duplicate Check**: `2dsphere` nearest-ward assignment + 50m nearby duplicate warning before submitting.
+- **SLA Deadlines & 15-Min Auto-Escalation**: Category SLAs (`24h–96h`) with automated `L0 → L1 → L2` escalation cron + admin demo trigger.
+- **Proof-of-Fix & Before/After Slider**: Mandatory after-photo on resolution, interactive comparison slider, and citizen confirm/reopen with 1–5★ ratings.
+- **Public Transparency (`/scorecard` & `/track`)**: No-login Ward Scorecard with Civic Trust Index (`0–100`), Ward Comparison Duel, Live Bengaluru Heatmap, Grades, CSV Export, Print Report, and QR-coded Public Ticket Tracker.
+- **Accessibility & Citizen UX**: Bilingual `EN / ಕನ್ನಡ` toggle, Dark/Light mode, GPS "Use My Location", 1-tap Quick Templates, Live SLA Deadline Calculator, Offline Draft Auto-Save, WhatsApp Share, and PWA support.
 
 ---
 

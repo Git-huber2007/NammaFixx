@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Download } from 'lucide-react';
+import { CloudRain, Download } from 'lucide-react';
 import { getComplaintsApi } from '../../api/complaints.api';
 import { downloadCsv } from '../../utils/csvExport';
 import DashboardShell from '../../components/DashboardShell';
@@ -10,6 +10,8 @@ import EmptyState from '../../components/EmptyState';
 import Loader from '../../components/Loader';
 import Pagination from '../../components/Pagination';
 
+const MONSOON_CATEGORIES = new Set(['DRAINAGE', 'POTHOLE', 'WATER_LEAK']);
+
 export default function AllComplaints() {
   const [data, setData] = useState({ items: [], total: 0, page: 1, pages: 1 });
   const [loading, setLoading] = useState(true);
@@ -17,6 +19,7 @@ export default function AllComplaints() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [showMap, setShowMap] = useState(false);
+  const [monsoonOnly, setMonsoonOnly] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -26,11 +29,15 @@ export default function AllComplaints() {
       .finally(() => setLoading(false));
   }, [page, status, search]);
 
+  const visibleItems = monsoonOnly
+    ? data.items.filter((c) => MONSOON_CATEGORIES.has(c.category))
+    : data.items;
+
   const handleExportCsv = () => {
     downloadCsv(
       'nammafix-all-complaints.csv',
       ['Ticket ID', 'Title', 'Category', 'Ward', 'Status', 'Escalation', 'Upvotes', 'Created At'],
-      data.items.map((c) => [
+      visibleItems.map((c) => [
         c.ticketId,
         c.title,
         c.category,
@@ -53,7 +60,17 @@ export default function AllComplaints() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            disabled={data.items.length === 0}
+            onClick={() => setMonsoonOnly((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border ${
+              monsoonOnly ? 'bg-ink text-paper border-ink' : 'mi-btn-secondary'
+            }`}
+          >
+            <CloudRain className="w-3.5 h-3.5" />
+            {monsoonOnly ? 'Monsoon Watch ON' : 'Monsoon Watch'}
+          </button>
+          <button
+            type="button"
+            disabled={visibleItems.length === 0}
             onClick={handleExportCsv}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-secondary disabled:opacity-50"
           >
@@ -101,14 +118,14 @@ export default function AllComplaints() {
 
       {loading ? (
         <Loader label="Loading complaints..." />
-      ) : data.items.length === 0 ? (
+      ) : visibleItems.length === 0 ? (
         <EmptyState title="No complaints found" description="Try adjusting your filters." />
       ) : showMap ? (
-        <ComplaintMap complaints={data.items} height="460px" />
+        <ComplaintMap complaints={visibleItems} height="460px" />
       ) : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.items.map((c, idx) => (
+            {visibleItems.map((c, idx) => (
               <ComplaintCard key={c._id} complaint={c} basePath="/officer/complaints" index={idx} />
             ))}
           </div>
