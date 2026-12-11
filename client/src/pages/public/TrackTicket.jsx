@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { trackPublicTicketApi } from '../../api/public.api';
+import { useLanguage } from '../../context/LanguageContext';
 import DashboardShell from '../../components/DashboardShell';
 import StatusBadge from '../../components/StatusBadge';
 import SlaTimer from '../../components/SlaTimer';
@@ -11,6 +12,7 @@ import Loader from '../../components/Loader';
 import BeforeAfterSlider from '../../components/BeforeAfterSlider';
 
 export default function TrackTicket() {
+  const { t } = useLanguage();
   const { ticketId: paramId } = useParams();
   const navigate = useNavigate();
   const [query, setQuery] = useState(paramId || '');
@@ -50,23 +52,23 @@ export default function TrackTicket() {
 
   return (
     <DashboardShell
-      tag="PUBLIC TICKET TRACKER"
-      title="Track Any Complaint"
-      subtitle="Enter a NammaFix Ticket ID to inspect live status, SLA deadline, and proof of fix — no login required."
+      tag={t('track_tag')}
+      title={t('track_title')}
+      subtitle={t('track_subtitle')}
     >
       <form onSubmit={handleSubmit} className="mi-surface p-4 flex flex-col sm:flex-row gap-3">
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Enter Ticket ID (e.g. NF-2026-000001)"
+          placeholder={t('track_placeholder')}
           className="flex-1 px-3.5 py-2.5 text-sm font-mono uppercase mi-input"
         />
         <button
           type="submit"
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium mi-btn-primary"
         >
-          <Search className="w-4 h-4" /> Track Ticket
+          <Search className="w-4 h-4" /> {t('track_button')}
         </button>
       </form>
 

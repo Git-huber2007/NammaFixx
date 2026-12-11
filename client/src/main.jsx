@@ -9,6 +9,7 @@ import 'leaflet/dist/leaflet.css';
 import ErrorBoundary from './components/ErrorBoundary';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
 import App from './App.jsx';
 import './index.css';
 
@@ -17,11 +18,13 @@ createRoot(document.getElementById('root')).render(
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <ThemeProvider>
-          <BrowserRouter>
-            <AuthProvider>
-              <App />
-            </AuthProvider>
-          </BrowserRouter>
+          <LanguageProvider>
+            <BrowserRouter>
+              <AuthProvider>
+                <App />
+              </AuthProvider>
+            </BrowserRouter>
+          </LanguageProvider>
         </ThemeProvider>
       </MotionConfig>
     </ErrorBoundary>

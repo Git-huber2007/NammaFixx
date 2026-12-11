@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Clock, Camera, FileCheck2 } from 'lucide-react';
 import { getPublicStatsApi } from '../../api/public.api';
+import { useLanguage } from '../../context/LanguageContext';
 import BengaluruSkyline from '../../components/BengaluruSkyline';
 import StatCard from '../../components/StatCard';
 import { BENGALURU_FACTS } from '../../data/bengaluruFacts';
@@ -29,6 +30,7 @@ const WHY_ITEMS = [
 ];
 
 export default function Landing() {
+  const { t } = useLanguage();
   const [liveStats, setLiveStats] = useState({ totalComplaints: 0, resolvedComplaints: 0, totalWards: 198 });
 
   useEffect(() => {
@@ -60,20 +62,16 @@ export default function Landing() {
             </div>
 
             <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.04] text-ink">
-              Report it. Track it.{' '}
-              <span className="italic text-accent-ink">Get it fixed.</span>
+              {t('hero_headline_1')}{' '}
+              <span className="italic text-accent-ink">{t('hero_headline_2')}</span>
             </h1>
 
             <p className="text-base sm:text-lg font-medium text-ink-2">
               ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಜವಾಬ್ದಾರಿ
-              <span className="ml-2 font-mono-label text-ink-3">
-                (Our Bengaluru, our responsibility)
-              </span>
             </p>
 
             <p className="max-w-2xl text-base text-ink-2 leading-relaxed">
-              Every pothole, garbage pile and dark streetlight gets a human-readable ticket ID, an
-              assigned ward officer, an SLA deadline, and photo-verified proof of fix.
+              {t('hero_pitch')}
             </p>
 
             <div className="pt-2 flex flex-wrap gap-3">
@@ -81,14 +79,14 @@ export default function Landing() {
                 to="/login"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium mi-btn-primary"
               >
-                Report an issue
+                {t('hero_cta_report')}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/scorecard"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium mi-btn-secondary bg-paper/80"
               >
-                See ward scorecard
+                {t('hero_cta_scorecard')}
               </Link>
             </div>
           </motion.div>

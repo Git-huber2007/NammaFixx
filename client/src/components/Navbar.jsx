@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { Moon, Sun, LogOut, Plus, Search, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import { getRoleHomePath } from '../utils/rolePath';
 import NotificationBell from './NotificationBell';
 import CommandPalette from './CommandPalette';
@@ -12,6 +13,7 @@ import ChangePasswordModal from './ChangePasswordModal';
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { lang, toggleLang, t } = useLanguage();
   const navigate = useNavigate();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [pwdOpen, setPwdOpen] = useState(false);
@@ -66,13 +68,13 @@ export default function Navbar() {
             to="/scorecard"
             className="px-2.5 py-1.5 font-mono-label text-ink-2 hover:text-ink transition-colors"
           >
-            Scorecard
+            {t('nav_scorecard')}
           </Link>
           <Link
             to="/track"
             className="px-2.5 py-1.5 font-mono-label text-ink-2 hover:text-ink transition-colors"
           >
-            Track
+            {t('nav_track')}
           </Link>
 
           <button
@@ -84,6 +86,15 @@ export default function Navbar() {
             <Search className="w-3.5 h-3.5" />
             <span>Jump</span>
             <kbd className="px-1 border border-[var(--rule)] text-[10px]">Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label="Switch language"
+            className="h-8 px-2 inline-flex items-center justify-center border border-[var(--rule)] text-ink-2 hover:text-ink hover:bg-paper-2 transition font-mono-label text-[11px]"
+          >
+            {lang === 'en' ? 'ಕನ್ನಡ' : 'EN'}
           </button>
 
           <button
@@ -101,13 +112,13 @@ export default function Navbar() {
                 to="/login"
                 className="px-3 py-1.5 text-xs font-medium mi-btn-secondary"
               >
-                Sign in
+                {t('nav_signin')}
               </Link>
               <Link
                 to="/register"
                 className="px-3.5 py-1.5 text-xs font-medium mi-btn-primary"
               >
-                Report issue
+                {t('nav_report')}
               </Link>
             </>
           ) : (
@@ -116,7 +127,7 @@ export default function Navbar() {
                 to={getRoleHomePath(user.role)}
                 className="px-2.5 py-1.5 font-mono-label text-ink hover:text-accent-ink transition-colors"
               >
-                Dashboard
+                {t('nav_dashboard')}
               </Link>
               {user.role === 'citizen' && (
                 <Link

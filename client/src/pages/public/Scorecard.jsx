@@ -12,12 +12,14 @@ import {
 } from 'recharts';
 import { Download } from 'lucide-react';
 import { getPublicScorecardApi } from '../../api/public.api';
+import { useLanguage } from '../../context/LanguageContext';
 import { downloadCsv } from '../../utils/csvExport';
 import DashboardShell from '../../components/DashboardShell';
 import CivicHeatmap from '../../components/CivicHeatmap';
 import Loader from '../../components/Loader';
 
 export default function Scorecard() {
+  const { t } = useLanguage();
   const [scorecard, setScorecard] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -66,9 +68,9 @@ export default function Scorecard() {
 
   return (
     <DashboardShell
-      tag="PUBLIC ACCOUNTABILITY"
-      title="Bengaluru Ward Scorecard"
-      subtitle="Transparent performance metrics across all wards — no login required."
+      tag={t('scorecard_tag')}
+      title={t('scorecard_title')}
+      subtitle={t('scorecard_subtitle')}
       actions={
         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           <input

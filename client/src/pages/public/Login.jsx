@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { motion } from 'motion/react';
 import { ArrowRight, BarChart3, Eye, EyeOff, Lock, Mail, Search } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { getRoleHomePath } from '../../utils/rolePath';
 import ErrorBoundary from '../../components/ErrorBoundary';
 import BengaluruSkyline from '../../components/BengaluruSkyline';
@@ -37,6 +38,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
   const { user, loading: authLoading, login } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -125,10 +127,7 @@ export default function Login() {
             Report it. Track it. Get it fixed.
           </h2>
           <p className="text-sm text-amber-100/95 font-medium">
-            ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಜವಾಬ್ದಾರಿ{' '}
-            <span className="font-mono-label text-xs text-amber-200/80">
-              (Our Bengaluru, our responsibility)
-            </span>
+            ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಜವಾಬ್ದಾರಿ
           </p>
 
           <div className="hidden lg:block pt-2">
@@ -156,16 +155,14 @@ export default function Login() {
           className="w-full max-w-[27rem] mi-surface border border-[var(--rule-strong)] p-6 sm:p-8"
         >
           <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--rule)]">
-            <span className="font-mono-label text-accent-ink">01 / SIGN IN</span>
+            <span className="font-mono-label text-accent-ink">{t('login_tag')}</span>
             <span className="font-mono-label text-[10px] text-ink-3">HTTPONLY JWT</span>
           </div>
 
           <h1 className="font-display text-3xl font-semibold text-ink mt-5 tracking-tight">
-            Welcome back
+            {t('login_title')}
           </h1>
-          <p className="mt-1 text-sm text-ink-2">
-            Sign in as a citizen, ward officer, or BBMP admin.
-          </p>
+          <p className="mt-1 text-sm text-ink-2">{t('login_subtitle')}</p>
 
           {isDemo && (
             <div className="mt-5">
@@ -242,7 +239,7 @@ export default function Login() {
                   htmlFor="login-email"
                   className="pointer-events-none absolute left-10 top-1.5 font-mono-label text-[10px] text-ink-3 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-xs peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-accent-ink"
                 >
-                  Email Address
+                  {t('login_email')}
                 </label>
               </div>
               {fieldErrors.email && (
@@ -271,7 +268,7 @@ export default function Login() {
                   htmlFor="login-password"
                   className="pointer-events-none absolute left-10 top-1.5 font-mono-label text-[10px] text-ink-3 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-xs peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-accent-ink"
                 >
-                  Password
+                  {t('login_password')}
                 </label>
                 <button
                   type="button"
@@ -330,7 +327,7 @@ export default function Login() {
                   }}
                 />
               </svg>
-              <span className="text-sm text-ink-2">Keep me signed in for 7 days</span>
+              <span className="text-sm text-ink-2">{t('login_remember')}</span>
             </label>
 
             <button
@@ -338,7 +335,7 @@ export default function Login() {
               disabled={submitting}
               className="group w-full py-3 text-sm font-semibold mi-btn-primary inline-flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              <span>{submitting ? 'Signing in...' : 'Sign in'}</span>
+              <span>{submitting ? t('login_submitting') : t('login_submit')}</span>
               {!submitting && (
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               )}
@@ -347,9 +344,9 @@ export default function Login() {
 
           <div className="mt-6 pt-5 border-t border-[var(--rule)] space-y-3">
             <p className="text-center text-sm text-ink-2">
-              New citizen?{' '}
+              {t('login_new_citizen')}{' '}
               <Link to="/register" className="font-semibold text-accent-ink hover:underline">
-                Create free account
+                {t('login_create_account')}
               </Link>
             </p>
 
@@ -358,13 +355,13 @@ export default function Login() {
                 to="/track"
                 className="flex items-center justify-center gap-1.5 py-2 px-2.5 border border-[var(--rule)] hover:bg-paper-2 font-mono-label text-[10px] text-ink-2 hover:text-ink transition-colors"
               >
-                <Search className="w-3 h-3" /> Track Ticket
+                <Search className="w-3 h-3" /> {t('login_track_ticket')}
               </Link>
               <Link
                 to="/scorecard"
                 className="flex items-center justify-center gap-1.5 py-2 px-2.5 border border-[var(--rule)] hover:bg-paper-2 font-mono-label text-[10px] text-ink-2 hover:text-ink transition-colors"
               >
-                <BarChart3 className="w-3 h-3" /> Ward Scorecard
+                <BarChart3 className="w-3 h-3" /> {t('login_ward_scorecard')}
               </Link>
             </div>
           </div>
