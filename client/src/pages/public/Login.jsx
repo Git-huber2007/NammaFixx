@@ -20,7 +20,7 @@ const DEMO_ACCOUNTS = [
   {
     id: 'officer',
     label: 'Officer',
-    roleHint: 'Koramangala',
+    roleHint: 'Ward #151 Koramangala',
     email: 'officer.koramangala@nammafix.in',
     password: 'Password@123',
   },
@@ -125,7 +125,10 @@ export default function Login() {
             Report it. Track it. Get it fixed.
           </h2>
           <p className="text-sm text-amber-100/95 font-medium">
-            ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಜವಾಬ್ದಾರಿ
+            ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಜವಾಬ್ದಾರಿ{' '}
+            <span className="font-mono-label text-xs text-amber-200/80">
+              (Our Bengaluru, our responsibility)
+            </span>
           </p>
 
           <div className="hidden lg:block pt-2">
