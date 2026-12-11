@@ -12,6 +12,17 @@ import MapPicker from '../../components/MapPicker';
 import ImageUploader from '../../components/ImageUploader';
 import StatusBadge from '../../components/StatusBadge';
 
+const SLA_HOURS = {
+  GARBAGE: 24,
+  STREETLIGHT: 48,
+  WATER_LEAK: 48,
+  POTHOLE: 72,
+  DRAINAGE: 72,
+  OTHER: 96,
+};
+
+const DRAFT_KEY = 'nammafix-new-draft';
+
 const CATEGORIES = [
   { value: 'POTHOLE', label: 'Pothole / Road Damage (72h SLA)' },
   { value: 'GARBAGE', label: 'Garbage / Waste (24h SLA)' },
@@ -58,16 +69,37 @@ export default function NewComplaint() {
   const { t } = useLanguage();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    title: '',
-    category: 'POTHOLE',
-    description: '',
-    address: '',
+  const [form, setForm] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (saved?.form) return saved.form;
+    } catch {
+      // ignore invalid draft
+    }
+    return { title: '', category: 'POTHOLE', description: '', address: '' };
   });
-  const [coords, setCoords] = useState({ lat: 12.9352, lng: 77.6245 });
+  const [coords, setCoords] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (saved?.coords?.lat && saved?.coords?.lng) return saved.coords;
+    } catch {
+      // ignore invalid draft
+    }
+    return { lat: 12.9352, lng: 77.6245 };
+  });
   const [files, setFiles] = useState([]);
   const [nearby, setNearby] = useState([]);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (form.title || form.description || form.address) {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ form, coords }));
+      }
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [form, coords]);
 
   useEffect(() => {
     let cancelled = false;
@@ -121,6 +153,11 @@ export default function NewComplaint() {
     try {
       const res = await createComplaintApi(payload);
       const created = res.data?.data?.complaint;
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // ignore
+      }
       toast.success(`Complaint ${created.ticketId} submitted!`);
       navigate(`/citizen/complaints/${created._id}`);
     } catch (err) {
@@ -196,6 +233,17 @@ export default function NewComplaint() {
                 </option>
               ))}
             </select>
+            <p className="mt-1.5 font-mono-label text-[10px] text-accent-ink">
+              GUARANTEED SLA DEADLINE:{' '}
+              {new Date(
+                Date.now() + (SLA_HOURS[form.category] || 72) * 60 * 60 * 1000
+              ).toLocaleString('en-IN', {
+                month: 'short',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+              })}
+            </p>
           </div>
 
           <div>

@@ -12,6 +12,7 @@ import Loader from '../../components/Loader';
 import BeforeAfterSlider from '../../components/BeforeAfterSlider';
 import ShareTicketActions from '../../components/ShareTicketActions';
 import TicketQrReceipt from '../../components/TicketQrReceipt';
+import SlaRulesPanel from '../../components/SlaRulesPanel';
 
 export default function TrackTicket() {
   const { t } = useLanguage();
@@ -154,6 +155,8 @@ export default function TrackTicket() {
             <h2 className="font-mono-label text-ink-2 mb-4">Audit Timeline</h2>
             <Timeline history={complaint.history} />
           </div>
+
+          <SlaRulesPanel />
         </div>
       )}
     </DashboardShell>

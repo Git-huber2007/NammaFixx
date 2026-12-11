@@ -57,7 +57,7 @@ export default function Landing() {
             className="lg:col-span-8 space-y-5"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 border border-[var(--rule-strong)] bg-paper-2 font-mono-label text-ink-2">
-              <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-accent" />
               BENGALURU CIVIC ACCOUNTABILITY · {liveStats.totalWards} WARDS
             </div>
 

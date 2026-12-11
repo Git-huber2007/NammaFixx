@@ -10,13 +10,24 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Download } from 'lucide-react';
+import { Download, Printer } from 'lucide-react';
 import { getPublicScorecardApi } from '../../api/public.api';
 import { useLanguage } from '../../context/LanguageContext';
 import { downloadCsv } from '../../utils/csvExport';
 import DashboardShell from '../../components/DashboardShell';
 import CivicHeatmap from '../../components/CivicHeatmap';
+import WardComparison from '../../components/WardComparison';
+import SlaRulesPanel from '../../components/SlaRulesPanel';
 import Loader from '../../components/Loader';
+
+function getWardGrade(w) {
+  if (!w || w.total === 0) return '—';
+  const score = w.slaCompliancePct * 0.6 + w.resolvedPct * 0.4;
+  if (score >= 90) return 'A+';
+  if (score >= 75) return 'A';
+  if (score >= 55) return 'B';
+  return 'Needs Action';
+}
 
 export default function Scorecard() {
   const { t } = useLanguage();
@@ -109,9 +120,16 @@ export default function Scorecard() {
             type="button"
             disabled={filtered.length === 0}
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-secondary disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-secondary disabled:opacity-50 print:hidden"
           >
             <Download className="w-3.5 h-3.5" /> Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-secondary print:hidden"
+          >
+            <Printer className="w-3.5 h-3.5" /> Print Report
           </button>
         </div>
       }
@@ -120,6 +138,39 @@ export default function Scorecard() {
         <Loader label="Loading public Ward Scorecard..." />
       ) : (
         <>
+          {scorecard.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {(() => {
+                const active = scorecard.filter((w) => w.total > 0);
+                const avgSla = active.length
+                  ? (active.reduce((s, w) => s + w.slaCompliancePct, 0) / active.length).toFixed(1)
+                  : '100.0';
+                const avgRes = active.length
+                  ? (active.reduce((s, w) => s + w.resolvedPct, 0) / active.length).toFixed(1)
+                  : '0.0';
+                const trustScore = Math.round(Number(avgSla) * 0.6 + Number(avgRes) * 0.4);
+                return (
+                  <>
+                    <div className="mi-surface p-4">
+                      <span className="font-mono-label text-ink-3">CIVIC TRUST INDEX</span>
+                      <p className="font-display text-2xl font-bold text-accent-ink mt-1">
+                        {trustScore} <span className="text-sm font-mono text-ink-3">/ 100</span>
+                      </p>
+                    </div>
+                    <div className="mi-surface p-4">
+                      <span className="font-mono-label text-ink-3">ACTIVE WARDS SLA AVG</span>
+                      <p className="font-display text-2xl font-bold text-ink mt-1">{avgSla}%</p>
+                    </div>
+                    <div className="mi-surface p-4">
+                      <span className="font-mono-label text-ink-3">ACTIVE WARDS RESOLVED AVG</span>
+                      <p className="font-display text-2xl font-bold text-ink mt-1">{avgRes}%</p>
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+          )}
+
           {filtered.length > 0 && (
             <div className="mi-surface p-5">
               <h2 className="font-mono-label text-ink-2 mb-4">
@@ -141,6 +192,8 @@ export default function Scorecard() {
             </div>
           )}
 
+          <WardComparison scorecard={scorecard} />
+          <SlaRulesPanel />
           <CivicHeatmap />
 
           <div className="mi-surface overflow-x-auto">
@@ -154,6 +207,7 @@ export default function Scorecard() {
                   <th className="px-4 py-3">SLA Compliance %</th>
                   <th className="px-4 py-3">Avg Resolution</th>
                   <th className="px-4 py-3">Rating</th>
+                  <th className="px-4 py-3">Grade</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--rule)]">
@@ -172,6 +226,9 @@ export default function Scorecard() {
                     <td className="px-4 py-3 font-mono tabular-nums">{w.avgResolutionHours}h</td>
                     <td className="px-4 py-3 font-mono">
                       {w.avgRating ? `${w.avgRating} ★` : '—'}
+                    </td>
+                    <td className="px-4 py-3 font-mono font-semibold text-ink">
+                      {getWardGrade(w)}
                     </td>
                   </tr>
                 ))}

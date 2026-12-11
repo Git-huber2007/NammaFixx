@@ -18,7 +18,14 @@ export default function ComplaintCard({ complaint, basePath = '/citizen/complain
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="font-mono-label text-accent-ink">{complaint.ticketId}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono-label text-accent-ink">{complaint.ticketId}</span>
+              {(complaint.upvoteCount || 0) >= 5 && (
+                <span className="px-1.5 py-0.5 bg-[var(--accent)] text-white font-mono-label text-[9px]">
+                  COMMUNITY PRIORITY
+                </span>
+              )}
+            </div>
             <h3 className="font-display text-lg font-semibold text-ink mt-1 line-clamp-1 group-hover:text-accent-ink transition-colors">
               {complaint.title}
             </h3>
