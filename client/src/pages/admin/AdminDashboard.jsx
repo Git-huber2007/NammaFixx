@@ -15,7 +15,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { Download } from 'lucide-react';
 import { getAdminAnalyticsApi } from '../../api/admin.api';
+import { downloadCsv } from '../../utils/csvExport';
 import DashboardShell from '../../components/DashboardShell';
 import Loader from '../../components/Loader';
 
@@ -32,6 +34,16 @@ export default function AdminDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
+  const handleExportAnalytics = () => {
+    if (!analytics) return;
+    downloadCsv(
+      'nammafix-admin-analytics.csv',
+      ['Ward', 'Complaint Count'],
+      (analytics.byWard || []).map((w) => [w.ward, w.count])
+    );
+    toast.success('Analytics exported as CSV.');
+  };
+
   return (
     <DashboardShell
       tag="ADMIN COMMAND CENTER"
@@ -39,6 +51,14 @@ export default function AdminDashboard() {
       subtitle="Live telemetry across all 198 Bengaluru wards, SLA compliance, and escalations."
       actions={
         <>
+          <button
+            type="button"
+            disabled={!analytics}
+            onClick={handleExportAnalytics}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-secondary disabled:opacity-50"
+          >
+            <Download className="w-3.5 h-3.5" /> Export CSV
+          </button>
           <Link to="/admin/complaints" className="px-3.5 py-2 text-xs font-medium mi-btn-primary">
             All Complaints
           </Link>

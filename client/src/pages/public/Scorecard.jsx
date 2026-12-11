@@ -10,7 +10,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { Download } from 'lucide-react';
 import { getPublicScorecardApi } from '../../api/public.api';
+import { downloadCsv } from '../../utils/csvExport';
 import DashboardShell from '../../components/DashboardShell';
 import Loader from '../../components/Loader';
 
@@ -30,19 +32,47 @@ export default function Scorecard() {
     `${w.number} ${w.name} ${w.zone}`.toLowerCase().includes(search.toLowerCase())
   );
 
+  const handleExportCsv = () => {
+    downloadCsv(
+      'nammafix-ward-scorecard.csv',
+      ['Ward #', 'Ward Name', 'Zone', 'Total', 'Resolved %', 'SLA Compliance %', 'Avg Resolution (hrs)', 'Avg Rating'],
+      filtered.map((w) => [
+        w.number,
+        w.name,
+        w.zone,
+        w.total,
+        w.resolvedPct,
+        w.slaCompliancePct,
+        w.avgResolutionHours,
+        w.avgRating ?? '',
+      ])
+    );
+    toast.success('Scorecard exported as CSV.');
+  };
+
   return (
     <DashboardShell
       tag="PUBLIC ACCOUNTABILITY"
       title="Bengaluru Ward Scorecard"
       subtitle="Transparent performance metrics across all wards — no login required."
       actions={
-        <input
-          type="text"
-          placeholder="Filter ward or zone..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="px-3.5 py-2 text-sm mi-input w-full sm:w-64"
-        />
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+          <input
+            type="text"
+            placeholder="Filter ward or zone..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="px-3.5 py-2 text-sm mi-input flex-1 sm:w-56"
+          />
+          <button
+            type="button"
+            disabled={filtered.length === 0}
+            onClick={handleExportCsv}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-secondary disabled:opacity-50"
+          >
+            <Download className="w-3.5 h-3.5" /> Export CSV
+          </button>
+        </div>
       }
     >
       {loading ? (

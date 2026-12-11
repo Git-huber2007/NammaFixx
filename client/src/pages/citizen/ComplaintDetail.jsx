@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { Printer } from 'lucide-react';
 import {
   closeComplaintApi,
   getComplaintByIdApi,
@@ -88,9 +89,18 @@ export default function ComplaintDetail() {
       title={complaint.title}
       subtitle={`Ward #${complaint.ward?.number} ${complaint.ward?.name} · ${complaint.category?.replace('_', ' ')}`}
       actions={
-        <Link to="/citizen/complaints" className="px-3.5 py-2 text-xs font-medium mi-btn-secondary">
-          ← Back to My Complaints
-        </Link>
+        <div className="flex flex-wrap gap-2 print:hidden">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium mi-btn-secondary"
+          >
+            <Printer className="w-3.5 h-3.5" /> Print Receipt
+          </button>
+          <Link to="/citizen/complaints" className="px-3.5 py-2 text-xs font-medium mi-btn-secondary">
+            ← Back to My Complaints
+          </Link>
+        </div>
       }
     >
       <div className="mi-surface p-6 space-y-5">
