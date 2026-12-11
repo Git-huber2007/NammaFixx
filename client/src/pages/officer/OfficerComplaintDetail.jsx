@@ -2,10 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import {
+  assignComplaintApi,
   getComplaintByIdApi,
   resolveComplaintApi,
   updateComplaintStatusApi,
 } from '../../api/complaints.api';
+import { getOfficersApi } from '../../api/admin.api';
+import { useAuth } from '../../context/AuthContext';
 import DashboardShell from '../../components/DashboardShell';
 import Loader from '../../components/Loader';
 import StatusBadge from '../../components/StatusBadge';
@@ -14,12 +17,16 @@ import MapPicker from '../../components/MapPicker';
 import ImageUploader from '../../components/ImageUploader';
 import Timeline from '../../components/Timeline';
 import CommentsSection from '../../components/CommentsSection';
+import BeforeAfterSlider from '../../components/BeforeAfterSlider';
 
 export default function OfficerComplaintDetail() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [complaint, setComplaint] = useState(null);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
+  const [officers, setOfficers] = useState([]);
+  const [selectedOfficerId, setSelectedOfficerId] = useState('');
 
   const [resolutionNote, setResolutionNote] = useState('');
   const [afterFiles, setAfterFiles] = useState([]);
@@ -41,6 +48,28 @@ export default function OfficerComplaintDetail() {
   useEffect(() => {
     fetchComplaint();
   }, [fetchComplaint]);
+
+  useEffect(() => {
+    if (user?.role === 'admin') {
+      getOfficersApi()
+        .then((res) => setOfficers(res.data?.data?.officers || []))
+        .catch(() => {});
+    }
+  }, [user?.role]);
+
+  const handleReassign = async () => {
+    if (!selectedOfficerId) return;
+    setWorking(true);
+    try {
+      const res = await assignComplaintApi(id, selectedOfficerId);
+      setComplaint(res.data?.data?.complaint);
+      toast.success('Complaint reassigned.');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Could not reassign complaint.');
+    } finally {
+      setWorking(false);
+    }
+  };
 
   const handleStartWork = async () => {
     setWorking(true);
@@ -203,8 +232,46 @@ export default function OfficerComplaintDetail() {
           </div>
         )}
 
+        {complaint.images?.length > 0 && complaint.resolutionImages?.length > 0 && (
+          <div className="pt-4 border-t border-[var(--rule)]">
+            <h2 className="font-mono-label text-accent-ink mb-2">Before / After Comparison</h2>
+            <BeforeAfterSlider
+              beforeUrl={complaint.images[0].url}
+              afterUrl={complaint.resolutionImages[0].url}
+            />
+          </div>
+        )}
+
         <MapPicker lat={lat} lng={lng} readOnly height="200px" />
       </div>
+
+      {user?.role === 'admin' && (
+        <div className="mi-surface p-6 space-y-3">
+          <h2 className="font-display text-lg font-semibold text-ink">Admin Reassignment</h2>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <select
+              value={selectedOfficerId}
+              onChange={(e) => setSelectedOfficerId(e.target.value)}
+              className="flex-1 px-3.5 py-2 text-sm mi-input"
+            >
+              <option value="">Select Ward Officer...</option>
+              {officers.map((off) => (
+                <option key={off._id} value={off._id}>
+                  {off.name} ({off.ward?.name || 'No Ward'})
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              disabled={working || !selectedOfficerId}
+              onClick={handleReassign}
+              className="px-4 py-2 text-xs font-medium mi-btn-primary disabled:opacity-50"
+            >
+              Assign Officer
+            </button>
+          </div>
+        </div>
+      )}
 
       {(canStartWork || canResolve || canReject) && (
         <div className="mi-surface p-6 space-y-5">

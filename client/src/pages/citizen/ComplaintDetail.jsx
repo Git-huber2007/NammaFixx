@@ -13,6 +13,7 @@ import SlaTimer from '../../components/SlaTimer';
 import MapPicker from '../../components/MapPicker';
 import Timeline from '../../components/Timeline';
 import CommentsSection from '../../components/CommentsSection';
+import BeforeAfterSlider from '../../components/BeforeAfterSlider';
 
 export default function ComplaintDetail() {
   const { id } = useParams();
@@ -164,6 +165,16 @@ export default function ComplaintDetail() {
                 </a>
               ))}
             </div>
+          </div>
+        )}
+
+        {complaint.images?.length > 0 && complaint.resolutionImages?.length > 0 && (
+          <div className="pt-4 border-t border-[var(--rule)]">
+            <h2 className="font-mono-label text-accent-ink mb-2">Before / After Comparison</h2>
+            <BeforeAfterSlider
+              beforeUrl={complaint.images[0].url}
+              afterUrl={complaint.resolutionImages[0].url}
+            />
           </div>
         )}
 

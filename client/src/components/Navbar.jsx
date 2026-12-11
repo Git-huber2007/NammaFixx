@@ -1,15 +1,26 @@
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Moon, Sun, LogOut, Plus } from 'lucide-react';
+import { Moon, Sun, LogOut, Plus, Search, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { getRoleHomePath } from '../utils/rolePath';
 import NotificationBell from './NotificationBell';
+import CommandPalette from './CommandPalette';
+import ChangePasswordModal from './ChangePasswordModal';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [pwdOpen, setPwdOpen] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setPaletteOpen(true);
+    window.addEventListener('nf-open-palette', handler);
+    return () => window.removeEventListener('nf-open-palette', handler);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -60,6 +71,17 @@ export default function Navbar() {
 
           <button
             type="button"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Open command palette"
+            className="hidden sm:inline-flex items-center gap-2 h-8 px-2.5 border border-[var(--rule)] text-ink-2 hover:text-ink hover:bg-paper-2 transition font-mono-label"
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span>Jump</span>
+            <kbd className="px-1 border border-[var(--rule)] text-[10px]">Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
             className="h-8 w-8 inline-flex items-center justify-center border border-[var(--rule)] text-ink-2 hover:text-ink hover:bg-paper-2 transition"
@@ -99,9 +121,15 @@ export default function Navbar() {
                 </Link>
               )}
               <NotificationBell />
-              <span className="hidden md:inline-block px-2.5 py-1 border border-[var(--rule)] bg-paper-2 font-mono-label text-ink-2">
+              <button
+                type="button"
+                onClick={() => setPwdOpen(true)}
+                title="Change password"
+                className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 border border-[var(--rule)] bg-paper-2 font-mono-label text-ink-2 hover:text-ink hover:border-[var(--ink)] transition"
+              >
+                <KeyRound className="w-3 h-3" />
                 {user.name} · {user.role}
-              </span>
+              </button>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -115,6 +143,8 @@ export default function Navbar() {
           )}
         </nav>
       </div>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <ChangePasswordModal open={pwdOpen} onClose={() => setPwdOpen(false)} />
     </header>
   );
 }
