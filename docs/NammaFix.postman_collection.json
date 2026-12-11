@@ -1,0 +1,282 @@
+{
+  "info": {
+    "name": "NammaFix API",
+    "description": "Bangalore Civic Complaint Tracker with Auto-Escalation — full REST API collection (uses httpOnly cookie auth automatically in Postman).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "complaintId", "value": "" },
+    { "key": "wardId", "value": "" },
+    { "key": "userId", "value": "" },
+    { "key": "officerId", "value": "" },
+    { "key": "notificationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Citizen",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha.new@nammafix.in\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"asha@nammafix.in\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Password@123\",\n  \"newPassword\": \"NewPass@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/change-password"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Complaints",
+      "item": [
+        {
+          "name": "Create Complaint (Multipart)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Deep pothole near Sony Signal", "type": "text" },
+                { "key": "description", "value": "Large pothole causing traffic bottleneck.", "type": "text" },
+                { "key": "category", "value": "POTHOLE", "type": "text" },
+                { "key": "lng", "value": "77.6245", "type": "text" },
+                { "key": "lat", "value": "12.9352", "type": "text" },
+                { "key": "address", "value": "Koramangala 4th Block", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/complaints"
+          }
+        },
+        {
+          "name": "List Complaints (Role-Scoped)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/complaints?page=1&limit=10&sort=priority" }
+        },
+        {
+          "name": "Nearby Duplicate Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/complaints/nearby?lat=12.9352&lng=77.6245&category=POTHOLE" }
+        },
+        {
+          "name": "Get Complaint Detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/complaints/{{complaintId}}" }
+        },
+        {
+          "name": "Update Status (Officer/Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"note\": \"Team dispatched.\"\n}"
+            },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/status"
+          }
+        },
+        {
+          "name": "Resolve Complaint with After Photo (Officer/Admin)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "note", "value": "Pothole filled and leveled.", "type": "text" },
+                { "key": "images", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/resolve"
+          }
+        },
+        {
+          "name": "Close Complaint with Rating (Citizen Owner)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"rating\": 5\n}" },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/close"
+          }
+        },
+        {
+          "name": "Reopen Complaint (Citizen Owner)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Road patch sank again after rain.\"\n}" },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/reopen"
+          }
+        },
+        {
+          "name": "Toggle Upvote (Citizen)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/complaints/{{complaintId}}/upvote" }
+        },
+        {
+          "name": "Assign Officer (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"officerId\": \"{{officerId}}\"\n}" },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/assign"
+          }
+        },
+        {
+          "name": "Get Comments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/complaints/{{complaintId}}/comments" }
+        },
+        {
+          "name": "Add Comment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"text\": \"Please prioritize before evening traffic.\"\n}" },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/comments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Officer",
+      "item": [
+        {
+          "name": "Get Own Ward Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/officer/stats" }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List Wards",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/wards" }
+        },
+        {
+          "name": "Create Ward",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Yelahanka\",\n  \"number\": 4,\n  \"zone\": \"Yelahanka\",\n  \"lng\": 77.5963,\n  \"lat\": 13.1007\n}"
+            },
+            "url": "{{baseUrl}}/admin/wards"
+          }
+        },
+        {
+          "name": "Update Ward",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"zone\": \"North\"\n}" },
+            "url": "{{baseUrl}}/admin/wards/{{wardId}}"
+          }
+        },
+        {
+          "name": "List Officers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/officers" }
+        },
+        {
+          "name": "Create Officer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Ward Officer\",\n  \"email\": \"officer.new@nammafix.in\",\n  \"password\": \"Password@123\",\n  \"wardId\": \"{{wardId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/officers"
+          }
+        },
+        {
+          "name": "Activate / Deactivate User",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"isActive\": false\n}" },
+            "url": "{{baseUrl}}/admin/users/{{userId}}/status"
+          }
+        },
+        {
+          "name": "Get Admin Analytics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/analytics" }
+        },
+        {
+          "name": "Trigger Escalation Check (Demo)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/admin/run-escalation" }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": { "method": "GET", "url": "{{baseUrl}}/notifications" }
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/{{notificationId}}/read" }
+        },
+        {
+          "name": "Mark All Notifications Read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/read-all" }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "Public Ward Scorecard",
+          "request": { "method": "GET", "url": "{{baseUrl}}/public/scorecard" }
+        },
+        {
+          "name": "Public Platform Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/public/stats" }
+        }
+      ]
+    }
+  ]
+}
