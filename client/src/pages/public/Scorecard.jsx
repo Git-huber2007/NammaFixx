@@ -14,12 +14,15 @@ import { Download } from 'lucide-react';
 import { getPublicScorecardApi } from '../../api/public.api';
 import { downloadCsv } from '../../utils/csvExport';
 import DashboardShell from '../../components/DashboardShell';
+import CivicHeatmap from '../../components/CivicHeatmap';
 import Loader from '../../components/Loader';
 
 export default function Scorecard() {
   const [scorecard, setScorecard] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [zoneFilter, setZoneFilter] = useState('ALL');
+  const [sortBy, setSortBy] = useState('number');
 
   useEffect(() => {
     getPublicScorecardApi()
@@ -28,9 +31,20 @@ export default function Scorecard() {
       .finally(() => setLoading(false));
   }, []);
 
-  const filtered = scorecard.filter((w) =>
-    `${w.number} ${w.name} ${w.zone}`.toLowerCase().includes(search.toLowerCase())
-  );
+  const zones = [...new Set(scorecard.map((w) => w.zone).filter(Boolean))].sort();
+
+  const filtered = scorecard
+    .filter((w) => {
+      if (zoneFilter !== 'ALL' && w.zone !== zoneFilter) return false;
+      return `${w.number} ${w.name} ${w.zone}`.toLowerCase().includes(search.toLowerCase());
+    })
+    .sort((a, b) => {
+      if (sortBy === 'resolved') return b.resolvedPct - a.resolvedPct;
+      if (sortBy === 'sla') return b.slaCompliancePct - a.slaCompliancePct;
+      if (sortBy === 'total') return b.total - a.total;
+      if (sortBy === 'rating') return (b.avgRating || 0) - (a.avgRating || 0);
+      return a.number - b.number;
+    });
 
   const handleExportCsv = () => {
     downloadCsv(
@@ -59,11 +73,36 @@ export default function Scorecard() {
         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           <input
             type="text"
-            placeholder="Filter ward or zone..."
+            placeholder="Search ward or #..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="px-3.5 py-2 text-sm mi-input flex-1 sm:w-56"
+            className="px-3.5 py-2 text-sm mi-input flex-1 sm:w-44"
           />
+          <select
+            aria-label="Filter by zone"
+            value={zoneFilter}
+            onChange={(e) => setZoneFilter(e.target.value)}
+            className="px-3 py-2 text-xs mi-input"
+          >
+            <option value="ALL">All Zones</option>
+            {zones.map((z) => (
+              <option key={z} value={z}>
+                {z}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Sort wards"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="px-3 py-2 text-xs mi-input"
+          >
+            <option value="number">Sort: Ward #</option>
+            <option value="total">Sort: Most Issues</option>
+            <option value="resolved">Sort: Resolved %</option>
+            <option value="sla">Sort: SLA %</option>
+            <option value="rating">Sort: Rating</option>
+          </select>
           <button
             type="button"
             disabled={filtered.length === 0}
@@ -99,6 +138,8 @@ export default function Scorecard() {
               </div>
             </div>
           )}
+
+          <CivicHeatmap />
 
           <div className="mi-surface overflow-x-auto">
             <table className="w-full text-sm text-left">

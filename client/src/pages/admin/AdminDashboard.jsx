@@ -19,6 +19,7 @@ import { Download } from 'lucide-react';
 import { getAdminAnalyticsApi } from '../../api/admin.api';
 import { downloadCsv } from '../../utils/csvExport';
 import DashboardShell from '../../components/DashboardShell';
+import CivicHeatmap from '../../components/CivicHeatmap';
 import Loader from '../../components/Loader';
 
 const PIE_COLORS = ['#e8481f', '#17140f', '#0f766e', '#d97706', '#6b6355', '#b22d0c', '#4d463b'];
@@ -177,6 +178,8 @@ export default function AdminDashboard() {
                 </div>
               </div>
             </div>
+
+            <CivicHeatmap title="Citywide Hotspot Heatmap" />
           </>
         )
       )}

@@ -11,4 +11,14 @@ const getStats = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: stats });
 });
 
-module.exports = { getScorecard, getStats };
+const trackTicket = asyncHandler(async (req, res) => {
+  const complaint = await analyticsService.getPublicTicketById(req.params.ticketId);
+  res.status(200).json({ success: true, data: { complaint } });
+});
+
+const getHeatmap = asyncHandler(async (req, res) => {
+  const points = await analyticsService.getPublicHeatmap();
+  res.status(200).json({ success: true, data: { points } });
+});
+
+module.exports = { getScorecard, getStats, trackTicket, getHeatmap };

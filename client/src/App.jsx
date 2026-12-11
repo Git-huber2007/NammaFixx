@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Landing from './pages/public/Landing';
 import Scorecard from './pages/public/Scorecard';
+import TrackTicket from './pages/public/TrackTicket';
 import Login from './pages/public/Login';
 import Register from './pages/public/Register';
 import Unauthorized from './pages/public/Unauthorized';
@@ -30,6 +31,8 @@ function App() {
             {/* Public routes */}
             <Route path="/" element={<Landing />} />
             <Route path="/scorecard" element={<Scorecard />} />
+            <Route path="/track" element={<TrackTicket />} />
+            <Route path="/track/:ticketId" element={<TrackTicket />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/unauthorized" element={<Unauthorized />} />

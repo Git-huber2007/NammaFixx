@@ -148,4 +148,21 @@ describe('Analytics, Officer Stats & Public Scorecard', () => {
     expect(res.body.data.byWard).toHaveLength(1);
     expect(res.body.data.trend30Days.length).toBeGreaterThanOrEqual(1);
   });
+
+  it('serves public ticket tracking without PII and public heatmap for open issues', async () => {
+    await seedSampleData();
+
+    const trackRes = await request(app).get('/api/public/track/nf-2026-000301');
+    expect(trackRes.statusCode).toBe(200);
+    expect(trackRes.body.data.complaint.ticketId).toBe('NF-2026-000301');
+    expect(trackRes.body.data.complaint.createdBy).toBeUndefined();
+
+    const missingRes = await request(app).get('/api/public/track/NF-2026-999999');
+    expect(missingRes.statusCode).toBe(404);
+
+    const heatRes = await request(app).get('/api/public/heatmap');
+    expect(heatRes.statusCode).toBe(200);
+    expect(heatRes.body.data.points).toHaveLength(1);
+    expect(heatRes.body.data.points[0].ticketId).toBe('NF-2026-000302');
+  });
 });

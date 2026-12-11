@@ -139,6 +139,15 @@ export default function ComplaintDetail() {
           </div>
         </div>
 
+        {complaint.images?.[0]?.url && complaint.resolutionImages?.[0]?.url && (
+          <div className="pt-4 border-t border-[var(--rule)]">
+            <BeforeAfterSlider
+              beforeUrl={complaint.images[0].url}
+              afterUrl={complaint.resolutionImages[0].url}
+            />
+          </div>
+        )}
+
         {complaint.images?.length > 0 && (
           <div className="pt-4 border-t border-[var(--rule)]">
             <h2 className="font-mono-label text-ink-2 mb-2">Submitted Photos</h2>

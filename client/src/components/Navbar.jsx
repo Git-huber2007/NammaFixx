@@ -68,6 +68,12 @@ export default function Navbar() {
           >
             Scorecard
           </Link>
+          <Link
+            to="/track"
+            className="px-2.5 py-1.5 font-mono-label text-ink-2 hover:text-ink transition-colors"
+          >
+            Track
+          </Link>
 
           <button
             type="button"
