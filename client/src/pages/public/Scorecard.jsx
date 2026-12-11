@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import {
   Bar,
@@ -12,14 +11,13 @@ import {
   YAxis,
 } from 'recharts';
 import { getPublicScorecardApi } from '../../api/public.api';
-import BengaluruSkyline from '../../components/BengaluruSkyline';
+import DashboardShell from '../../components/DashboardShell';
 import Loader from '../../components/Loader';
 
 export default function Scorecard() {
   const [scorecard, setScorecard] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [params] = useSearchParams();
-  const wardId = params.get('ward');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     getPublicScorecardApi()
@@ -28,90 +26,87 @@ export default function Scorecard() {
       .finally(() => setLoading(false));
   }, []);
 
-  const rows = useMemo(
-    () => (wardId ? scorecard.filter((w) => String(w.wardId) === wardId) : scorecard),
-    [scorecard, wardId]
+  const filtered = scorecard.filter((w) =>
+    `${w.number} ${w.name} ${w.zone}`.toLowerCase().includes(search.toLowerCase())
   );
 
-  if (loading) return <Loader label="Loading public Ward Scorecard..." />;
-
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-slate-50">
-      <BengaluruSkyline
-        variant="strip"
-        stripHeightClass="h-16 sm:h-20"
-        stripOpacityClass="opacity-30"
-      />
-      <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            Public Bangalore Ward Scorecard
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Transparent performance metrics across all wards — no login required.
-          </p>
-          {wardId && (
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-sm text-teal-800">
-              Showing {rows.length} of {scorecard.length} wards
-              <Link to="/scorecard" className="font-semibold underline hover:no-underline">
-                Show all
-              </Link>
-            </p>
-          )}
-        </div>
-
-        {scorecard.length > 0 && (
-          <div className="bg-white rounded-xl border border-slate-200 p-5">
-            <h2 className="text-base font-semibold text-slate-900 mb-4">
-              Resolution % vs SLA Compliance % by Ward
-            </h2>
-            <div className="h-72 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={scorecard} margin={{ top: 8, right: 16, left: 0, bottom: 16 }}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                  <YAxis domain={[0, 100]} />
-                  <Tooltip />
-                  <Legend verticalAlign="top" height={32} />
-                  <Bar dataKey="resolvedPct" name="Resolved %" fill="#0d9488" />
-                  <Bar dataKey="slaCompliancePct" name="SLA Compliance %" fill="#3b82f6" />
-                </BarChart>
-              </ResponsiveContainer>
+    <DashboardShell
+      tag="PUBLIC ACCOUNTABILITY"
+      title="Bengaluru Ward Scorecard"
+      subtitle="Transparent performance metrics across all wards — no login required."
+      actions={
+        <input
+          type="text"
+          placeholder="Filter ward or zone..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="px-3.5 py-2 text-sm mi-input w-full sm:w-64"
+        />
+      }
+    >
+      {loading ? (
+        <Loader label="Loading public Ward Scorecard..." />
+      ) : (
+        <>
+          {filtered.length > 0 && (
+            <div className="mi-surface p-5">
+              <h2 className="font-mono-label text-ink-2 mb-4">
+                Resolution % vs SLA Compliance % (Top 20 Shown)
+              </h2>
+              <div className="h-72 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={filtered.slice(0, 20)} margin={{ top: 8, right: 16, left: 0, bottom: 16 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--rule)" />
+                    <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'var(--ink-2)' }} />
+                    <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'var(--ink-2)' }} />
+                    <Tooltip />
+                    <Legend verticalAlign="top" height={32} />
+                    <Bar dataKey="resolvedPct" name="Resolved %" fill="#e8481f" />
+                    <Bar dataKey="slaCompliancePct" name="SLA Compliance %" fill="#17140f" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
-              <tr>
-                <th className="px-4 py-3">Ward</th>
-                <th className="px-4 py-3">Zone</th>
-                <th className="px-4 py-3">Total</th>
-                <th className="px-4 py-3">Resolved %</th>
-                <th className="px-4 py-3">SLA Compliance %</th>
-                <th className="px-4 py-3">Avg Resolution (hrs)</th>
-                <th className="px-4 py-3">Avg Rating</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {rows.map((w) => (
-                <tr key={w.wardId} className="hover:bg-slate-50">
-                  <td className="px-4 py-3 font-semibold text-slate-900">
-                    #{w.number} {w.name}
-                  </td>
-                  <td className="px-4 py-3 text-slate-600">{w.zone}</td>
-                  <td className="px-4 py-3">{w.total}</td>
-                  <td className="px-4 py-3 font-medium text-teal-700">{w.resolvedPct}%</td>
-                  <td className="px-4 py-3 font-medium text-blue-700">{w.slaCompliancePct}%</td>
-                  <td className="px-4 py-3">{w.avgResolutionHours}h</td>
-                  <td className="px-4 py-3">{w.avgRating ? `${w.avgRating} ★` : '—'}</td>
+          <div className="mi-surface overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-paper-2 border-b border-[var(--rule)] font-mono-label text-ink-2">
+                <tr>
+                  <th className="px-4 py-3">Ward</th>
+                  <th className="px-4 py-3">Zone</th>
+                  <th className="px-4 py-3">Total</th>
+                  <th className="px-4 py-3">Resolved %</th>
+                  <th className="px-4 py-3">SLA Compliance %</th>
+                  <th className="px-4 py-3">Avg Resolution</th>
+                  <th className="px-4 py-3">Rating</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+              </thead>
+              <tbody className="divide-y divide-[var(--rule)]">
+                {filtered.map((w) => (
+                  <tr key={w.wardId} className="hover:bg-paper-2/60 transition-colors">
+                    <td className="px-4 py-3 font-medium text-ink">
+                      <span className="font-mono text-xs text-ink-3 mr-1.5">#{w.number}</span>
+                      {w.name}
+                    </td>
+                    <td className="px-4 py-3 text-ink-2">{w.zone}</td>
+                    <td className="px-4 py-3 font-mono tabular-nums">{w.total}</td>
+                    <td className="px-4 py-3 font-mono font-semibold text-accent-ink tabular-nums">
+                      {w.resolvedPct}%
+                    </td>
+                    <td className="px-4 py-3 font-mono tabular-nums">{w.slaCompliancePct}%</td>
+                    <td className="px-4 py-3 font-mono tabular-nums">{w.avgResolutionHours}h</td>
+                    <td className="px-4 py-3 font-mono">
+                      {w.avgRating ? `${w.avgRating} ★` : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </DashboardShell>
   );
 }

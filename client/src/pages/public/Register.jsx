@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { motion } from 'motion/react';
 import { useAuth } from '../../context/AuthContext';
 import { getRoleHomePath } from '../../utils/rolePath';
 import ErrorBoundary from '../../components/ErrorBoundary';
@@ -26,18 +27,9 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (form.name.trim().length < 2) {
-      setError('Name must be at least 2 characters.');
-      return;
-    }
-    if (!form.email.trim()) {
-      setError('Email is required.');
-      return;
-    }
-    if (form.password.length < 6) {
-      setError('Password must be at least 6 characters.');
-      return;
-    }
+    if (form.name.trim().length < 2) return setError('Name must be at least 2 characters.');
+    if (!form.email.trim()) return setError('Email is required.');
+    if (form.password.length < 6) return setError('Password must be at least 6 characters.');
 
     setSubmitting(true);
     try {
@@ -54,48 +46,49 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] grid lg:grid-cols-[55%_45%]">
+    <div className="min-h-[calc(100vh-3.5rem)] grid lg:grid-cols-[55%_45%] bg-paper">
       <section
         aria-label="NammaFix Bengaluru visual panel"
-        className="relative overflow-hidden h-40 lg:h-auto flex flex-col justify-between px-5 py-4 lg:p-12 bg-teal-950"
+        className="relative overflow-hidden h-40 lg:h-auto flex flex-col justify-between px-5 py-4 lg:p-12 border-b lg:border-b-0 lg:border-r border-[var(--rule)]"
       >
         <ErrorBoundary fallback={null}>
           <BengaluruSkyline variant="night" />
         </ErrorBoundary>
 
-        <div className="relative z-20 flex flex-col gap-2">
-          <Link to="/" className="inline-flex items-center gap-2.5 w-fit">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400 text-teal-950 font-extrabold text-sm shadow">
-              NF
-            </span>
-            <span className="text-xl font-bold text-white">NammaFix</span>
-          </Link>
-          <p className="text-sm lg:text-lg font-medium text-teal-50">
+        <div className="relative z-20 flex flex-col gap-1.5">
+          <span className="font-mono-label text-amber-300">CITIZEN REGISTRATION</span>
+          <p className="font-display text-lg lg:text-2xl font-semibold text-white">
             Report it. Track it. Get it fixed.
           </p>
-          <p className="hidden sm:block font-kannada text-sm lg:text-base font-medium text-amber-200">
+          <p className="hidden sm:block text-sm text-amber-200">
             ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಜವಾಬ್ದಾರಿ
           </p>
         </div>
 
-        <div className="hidden lg:block relative z-20 mb-12">
+        <div className="hidden lg:block relative z-20 mb-10">
           <ErrorBoundary fallback={null}>
             <FactRotator title="Why your report matters" />
           </ErrorBoundary>
         </div>
       </section>
 
-      <main className="relative z-10 flex flex-col items-center justify-center bg-slate-50 px-4 py-8 sm:px-8">
-        <div className="w-full max-w-md rounded-2xl bg-white p-6 sm:p-8 shadow-lg border border-slate-200/80">
-          <h1 className="text-2xl font-bold text-slate-900">Join NammaFix</h1>
-          <p className="mt-1 text-sm text-slate-600">
+      <main className="flex flex-col items-center justify-center px-4 py-8 sm:px-8 bg-specimen-grid">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-md mi-surface p-6 sm:p-8 shadow-sm"
+        >
+          <p className="font-mono-label text-accent-ink">NEW ACCOUNT</p>
+          <h1 className="font-display text-2xl font-semibold text-ink mt-1">Join NammaFix</h1>
+          <p className="mt-1 text-sm text-ink-2">
             Create a citizen account to report civic issues in your ward.
           </p>
 
           {error && (
             <div
               role="alert"
-              className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700"
+              className="mt-4 border border-red-600/40 bg-red-600/10 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:text-red-400"
             >
               {error}
             </div>
@@ -103,7 +96,7 @@ export default function Register() {
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-slate-800">
+              <label htmlFor="name" className="block font-mono-label text-ink-2">
                 Full name
               </label>
               <input
@@ -113,12 +106,12 @@ export default function Register() {
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Asha Rao"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+                className="mt-1.5 w-full px-3.5 py-2.5 text-sm mi-input"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-800">
+              <label htmlFor="email" className="block font-mono-label text-ink-2">
                 Email
               </label>
               <input
@@ -128,12 +121,12 @@ export default function Register() {
                 value={form.email}
                 onChange={handleChange}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+                className="mt-1.5 w-full px-3.5 py-2.5 text-sm mi-input"
               />
             </div>
 
             <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-slate-800">
+              <label htmlFor="phone" className="block font-mono-label text-ink-2">
                 Phone (optional)
               </label>
               <input
@@ -143,13 +136,13 @@ export default function Register() {
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="9876543210"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+                className="mt-1.5 w-full px-3.5 py-2.5 text-sm mi-input"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-slate-800">
-                Password (min 6 characters)
+              <label htmlFor="password" className="block font-mono-label text-ink-2">
+                Password (min 6 chars)
               </label>
               <input
                 id="password"
@@ -158,30 +151,26 @@ export default function Register() {
                 value={form.password}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+                className="mt-1.5 w-full px-3.5 py-2.5 text-sm mi-input"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 rounded-lg bg-teal-700 text-white font-semibold text-sm hover:bg-teal-800 disabled:opacity-60 transition"
+              className="w-full py-2.5 text-sm font-medium mi-btn-primary disabled:opacity-50"
             >
               {submitting ? 'Creating account...' : 'Create citizen account'}
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-slate-600">
+          <p className="mt-5 text-center text-sm text-ink-2">
             Already registered?{' '}
-            <Link to="/login" className="font-semibold text-teal-700 hover:underline">
+            <Link to="/login" className="font-semibold text-accent-ink hover:underline">
               Sign in
             </Link>
           </p>
-        </div>
-
-        <footer className="mt-6 text-center text-xs text-slate-500">
-          Built for Bengaluru &middot; CIA3 project &middot; Not an official GBA service
-        </footer>
+        </motion.div>
       </main>
     </div>
   );

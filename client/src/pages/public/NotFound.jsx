@@ -3,20 +3,17 @@ import BengaluruSkyline from '../../components/BengaluruSkyline';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-between bg-slate-50">
+    <div className="min-h-[calc(100vh-3.5rem)] flex flex-col justify-between bg-paper bg-specimen-grid">
       <div className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full text-center rounded-2xl bg-white p-8 shadow-sm border border-slate-200">
-          <p className="text-xs font-bold uppercase tracking-widest text-teal-700">404</p>
-          <h1 className="mt-2 text-2xl font-bold text-slate-900">
+        <div className="max-w-md w-full text-center mi-surface p-8">
+          <p className="font-mono-label text-accent-ink">ERROR 404</p>
+          <h1 className="font-display mt-2 text-2xl font-semibold text-ink">
             Looks like this road isn&apos;t on the map
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-ink-2">
             The page you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
-          <Link
-            to="/"
-            className="mt-6 inline-block rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
-          >
+          <Link to="/" className="mt-6 inline-block px-5 py-2.5 text-sm font-medium mi-btn-primary">
             Back to Home
           </Link>
         </div>

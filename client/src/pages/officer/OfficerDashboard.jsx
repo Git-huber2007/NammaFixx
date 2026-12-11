@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { getComplaintsApi } from '../../api/complaints.api';
 import { getOfficerStatsApi } from '../../api/officer.api';
 import { useAuth } from '../../context/AuthContext';
+import DashboardShell from '../../components/DashboardShell';
 import ComplaintCard from '../../components/ComplaintCard';
 import EmptyState from '../../components/EmptyState';
 import Loader from '../../components/Loader';
@@ -38,31 +39,34 @@ export default function OfficerDashboard() {
   }, [page, status, search]);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
-      <div className="bg-white rounded-xl border border-slate-200 p-6">
-        <h1 className="text-2xl font-bold text-slate-900">Ward Priority Queue</h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Welcome, {user?.name}. Showing complaints in your ward sorted by priority score ({data.total} total).
-        </p>
-      </div>
-
+    <DashboardShell
+      tag="WARD OFFICER QUEUE"
+      title="Ward Priority Queue"
+      subtitle={`Namaskara, ${user?.name}. Complaints in your ward sorted by priority score (${data.total} total).`}
+    >
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <span className="text-xs text-slate-500">Open in Ward</span>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{stats.openCount}</p>
+          <div className="mi-surface p-4">
+            <span className="font-mono-label text-ink-3">Open in Ward</span>
+            <p className="font-display text-2xl font-bold text-ink mt-1">{stats.openCount}</p>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <span className="text-xs text-slate-500">Overdue</span>
-            <p className="text-2xl font-bold text-red-600 mt-1">{stats.overdueCount}</p>
+          <div className="mi-surface p-4">
+            <span className="font-mono-label text-ink-3">Overdue</span>
+            <p className="font-display text-2xl font-bold text-accent-ink mt-1">
+              {stats.overdueCount}
+            </p>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <span className="text-xs text-slate-500">Resolved This Week</span>
-            <p className="text-2xl font-bold text-teal-700 mt-1">{stats.resolvedThisWeek}</p>
+          <div className="mi-surface p-4">
+            <span className="font-mono-label text-ink-3">Resolved This Week</span>
+            <p className="font-display text-2xl font-bold text-ink mt-1">
+              {stats.resolvedThisWeek}
+            </p>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <span className="text-xs text-slate-500">Avg Resolution</span>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{stats.avgResolutionHours}h</p>
+          <div className="mi-surface p-4">
+            <span className="font-mono-label text-ink-3">Avg Resolution</span>
+            <p className="font-display text-2xl font-bold text-ink mt-1">
+              {stats.avgResolutionHours}h
+            </p>
           </div>
         </div>
       )}
@@ -76,7 +80,7 @@ export default function OfficerDashboard() {
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+          className="flex-1 px-3.5 py-2 text-sm mi-input"
         />
         <select
           value={status}
@@ -84,7 +88,7 @@ export default function OfficerDashboard() {
             setStatus(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+          className="px-3.5 py-2 text-sm mi-input"
         >
           <option value="">All Statuses</option>
           <option value="ASSIGNED">Assigned</option>
@@ -106,13 +110,13 @@ export default function OfficerDashboard() {
       ) : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.items.map((c) => (
-              <ComplaintCard key={c._id} complaint={c} basePath="/officer/complaints" />
+            {data.items.map((c, idx) => (
+              <ComplaintCard key={c._id} complaint={c} basePath="/officer/complaints" index={idx} />
             ))}
           </div>
           <Pagination page={data.page} pages={data.pages} onPageChange={setPage} />
         </>
       )}
-    </div>
+    </DashboardShell>
   );
 }

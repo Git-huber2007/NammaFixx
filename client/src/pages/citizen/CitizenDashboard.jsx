@@ -25,27 +25,26 @@ export default function CitizenDashboard() {
 
   return (
     <DashboardShell
+      tag="CITIZEN PORTAL"
       title={`Namaskara, ${user?.name || 'Citizen'}`}
       subtitle={`You have reported ${total} civic ${total === 1 ? 'issue' : 'issues'}.`}
       actions={
         <>
-          <Link
-            to="/citizen/new"
-            className="px-4 py-2.5 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800"
-          >
+          <Link to="/citizen/new" className="px-4 py-2 text-xs font-medium mi-btn-primary">
             + Report Issue
           </Link>
-          <Link
-            to="/citizen/complaints"
-            className="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-100"
-          >
+          <Link to="/citizen/complaints" className="px-4 py-2 text-xs font-medium mi-btn-secondary">
             My Complaints
           </Link>
         </>
       }
     >
-      <div className="rounded-2xl bg-white p-6 shadow-sm border border-slate-200/80">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Recent Complaints</h2>
+      <div className="mi-surface p-6">
+        <div className="flex items-center justify-between mb-4 pb-3 border-b border-[var(--rule)]">
+          <h2 className="font-display text-lg font-semibold text-ink">Recent Complaints</h2>
+          <span className="font-mono-label text-ink-3">{total} TOTAL</span>
+        </div>
+
         {loading ? (
           <Loader label="Loading your complaints..." />
         ) : recent.length === 0 ? (
@@ -53,18 +52,15 @@ export default function CitizenDashboard() {
             title="No complaints submitted yet"
             description="Spot a pothole, broken streetlight, or garbage pile? Report it in under a minute."
             action={
-              <Link
-                to="/citizen/new"
-                className="inline-block px-4 py-2 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800"
-              >
+              <Link to="/citizen/new" className="inline-block px-4 py-2 text-xs font-medium mi-btn-primary">
                 Report First Issue
               </Link>
             }
           />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {recent.map((c) => (
-              <ComplaintCard key={c._id} complaint={c} />
+            {recent.map((c, idx) => (
+              <ComplaintCard key={c._id} complaint={c} index={idx} />
             ))}
           </div>
         )}

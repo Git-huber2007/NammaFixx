@@ -1,9 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-/**
- * Glassmorphic stat card that counts up from 0 when scrolled into view
- * via IntersectionObserver (skips animation if prefers-reduced-motion is set).
- */
 export default function StatCard({ value, suffix = '', decimals = 0, label, source, asOf }) {
   const [displayValue, setDisplayValue] = useState(0);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -29,7 +25,6 @@ export default function StatCard({ value, suffix = '', decimals = 0, label, sour
 
           const tick = (now) => {
             const progress = Math.min(1, (now - start) / durationMs);
-            // Ease-out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             setDisplayValue(value * eased);
             if (progress < 1) {
@@ -58,16 +53,16 @@ export default function StatCard({ value, suffix = '', decimals = 0, label, sour
   return (
     <div
       ref={cardRef}
-      className="rounded-xl bg-white/85 backdrop-blur-md border border-white/70 shadow-lg p-4 flex flex-col justify-between"
+      className="mi-surface p-4 flex flex-col justify-between transition-colors hover:border-[var(--ink)]"
     >
       <div>
-        <p className="text-2xl sm:text-3xl font-bold text-teal-900 tabular-nums">
+        <p className="font-display text-2xl sm:text-3xl font-bold text-ink tabular-nums">
           {formatted}
-          {suffix}
+          <span className="text-accent-ink">{suffix}</span>
         </p>
-        <p className="mt-1.5 text-xs sm:text-sm text-slate-700 leading-snug">{label}</p>
+        <p className="mt-1.5 text-xs text-ink-2 leading-snug">{label}</p>
       </div>
-      <p className="mt-3 pt-2 border-t border-slate-200/70 text-[11px] font-medium text-slate-500">
+      <p className="mt-3 pt-2 border-t border-[var(--rule)] font-mono-label text-[10px] text-ink-3">
         {source} · {asOf}
       </p>
     </div>

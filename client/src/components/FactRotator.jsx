@@ -17,7 +17,6 @@ export default function FactRotator({ title = 'Did you know?' }) {
 
   useEffect(() => {
     if (reducedMotion || facts.length === 0) return undefined;
-
     let fadeTimer;
     const interval = setInterval(() => {
       setVisible(false);
@@ -26,7 +25,6 @@ export default function FactRotator({ title = 'Did you know?' }) {
         setVisible(true);
       }, 220);
     }, 6000);
-
     return () => {
       clearInterval(interval);
       if (fadeTimer) clearTimeout(fadeTimer);
@@ -38,30 +36,26 @@ export default function FactRotator({ title = 'Did you know?' }) {
 
   return (
     <div
-      className="relative z-20 max-w-md rounded-2xl border border-white/20 bg-white/10 p-5 text-white backdrop-blur-md shadow-lg"
+      className="relative z-20 max-w-md border border-[var(--rule-strong)] bg-[color-mix(in_srgb,var(--paper)_88%,transparent)] p-5 backdrop-blur-md"
       aria-live="polite"
     >
-      <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-        {title}
-      </p>
-
+      <p className="font-mono-label text-accent-ink">{title}</p>
       <div
         className={`mt-2 min-h-[72px] ${
           reducedMotion ? '' : 'transition-opacity duration-300'
         } ${visible ? 'opacity-100' : 'opacity-0'}`}
       >
-        <p className="text-sm sm:text-base font-medium leading-relaxed text-white">
-          <span className="font-bold text-amber-200">
+        <p className="text-sm sm:text-base font-medium leading-relaxed text-ink">
+          <span className="font-display font-bold text-accent-ink">
             {current.value.toLocaleString('en-IN')}
             {current.suffix}
           </span>{' '}
           {current.label}
         </p>
-        <p className="mt-2 text-xs text-teal-100/80">
+        <p className="mt-2 font-mono-label text-[10px] text-ink-3">
           {current.source} &middot; {current.asOf}
         </p>
       </div>
-
       <div className="mt-3 flex items-center gap-2" role="tablist" aria-label="Bengaluru facts">
         {facts.map((fact, idx) => (
           <button
@@ -69,13 +63,13 @@ export default function FactRotator({ title = 'Did you know?' }) {
             type="button"
             role="tab"
             aria-selected={idx === index}
-            aria-label={`Show fact ${idx + 1} of ${facts.length}`}
+            aria-label={`Show fact ${idx + 1}`}
             onClick={() => {
               setIndex(idx);
               setVisible(true);
             }}
-            className={`h-2 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
-              idx === index ? 'w-6 bg-amber-300' : 'w-2 bg-white/40 hover:bg-white/70'
+            className={`h-1.5 transition-all ${
+              idx === index ? 'w-6 bg-accent' : 'w-2 bg-ink-3/40 hover:bg-ink-2'
             }`}
           />
         ))}

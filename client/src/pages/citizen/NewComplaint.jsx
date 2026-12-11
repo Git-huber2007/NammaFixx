@@ -6,6 +6,7 @@ import {
   getNearbyComplaintsApi,
   upvoteComplaintApi,
 } from '../../api/complaints.api';
+import DashboardShell from '../../components/DashboardShell';
 import MapPicker from '../../components/MapPicker';
 import ImageUploader from '../../components/ImageUploader';
 import StatusBadge from '../../components/StatusBadge';
@@ -33,7 +34,6 @@ export default function NewComplaint() {
   const [nearby, setNearby] = useState([]);
   const [submitting, setSubmitting] = useState(false);
 
-  // Check for nearby duplicate complaints within 50m whenever pin or category changes
   useEffect(() => {
     let cancelled = false;
     getNearbyComplaintsApi({ lat: coords.lat, lng: coords.lng, category: form.category })
@@ -96,16 +96,15 @@ export default function NewComplaint() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
-      <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
-        <h1 className="text-2xl font-bold text-slate-900">Report a Civic Issue</h1>
-        <p className="text-sm text-slate-500 mt-1">
-          Pin the location on the map — we will automatically assign it to the nearest Bangalore Ward Officer.
-        </p>
-
-        <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+    <DashboardShell
+      tag="NEW REPORT"
+      title="Report a Civic Issue"
+      subtitle="Pin the location on the map — we will auto-assign it to the nearest Ward Officer."
+    >
+      <div className="max-w-3xl mi-surface p-6 sm:p-8">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label htmlFor="title" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="title" className="block font-mono-label text-ink-2 mb-1.5">
               Issue Title
             </label>
             <input
@@ -117,19 +116,19 @@ export default function NewComplaint() {
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="e.g. Large pothole near 80 Feet Road signal"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3.5 py-2.5 text-sm mi-input"
             />
           </div>
 
           <div>
-            <label htmlFor="category" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="category" className="block font-mono-label text-ink-2 mb-1.5">
               Category
             </label>
             <select
               id="category"
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3.5 py-2.5 text-sm mi-input"
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat.value} value={cat.value}>
@@ -140,7 +139,7 @@ export default function NewComplaint() {
           </div>
 
           <div>
-            <label htmlFor="description" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="description" className="block font-mono-label text-ink-2 mb-1.5">
               Description
             </label>
             <textarea
@@ -152,12 +151,12 @@ export default function NewComplaint() {
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Describe the exact problem and any nearby landmarks..."
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3.5 py-2.5 text-sm mi-input"
             />
           </div>
 
           <div>
-            <label htmlFor="address" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="address" className="block font-mono-label text-ink-2 mb-1.5">
               Street / Landmark (optional)
             </label>
             <input
@@ -166,27 +165,27 @@ export default function NewComplaint() {
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
               placeholder="Koramangala 4th Block, Bengaluru"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full px-3.5 py-2.5 text-sm mi-input"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block font-mono-label text-ink-2 mb-1.5">
               Pin Location on Map (click anywhere to move pin)
             </label>
             <MapPicker lat={coords.lat} lng={coords.lng} onChange={setCoords} />
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1.5 font-mono-label text-[10px] text-ink-3">
               Selected: {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)}
             </p>
           </div>
 
           {nearby.length > 0 && (
-            <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 space-y-3">
+            <div className="border border-accent bg-paper-2 p-4 space-y-3">
               <div>
-                <h2 className="text-sm font-semibold text-amber-900">
+                <h2 className="font-mono-label text-accent-ink">
                   Is this the same issue? ({nearby.length} similar nearby within 50m)
                 </h2>
-                <p className="text-xs text-amber-800 mt-0.5">
+                <p className="text-xs text-ink-2 mt-1">
                   Upvoting an existing complaint raises its priority instead of creating a duplicate.
                 </p>
               </div>
@@ -194,20 +193,20 @@ export default function NewComplaint() {
                 {nearby.map((dup) => (
                   <li
                     key={dup._id}
-                    className="flex flex-wrap items-center justify-between gap-2 bg-white rounded-lg border border-amber-200 p-3 text-sm"
+                    className="flex flex-wrap items-center justify-between gap-2 mi-surface p-3 text-sm"
                   >
                     <div>
-                      <span className="text-xs font-mono text-slate-500 mr-2">{dup.ticketId}</span>
-                      <span className="font-medium text-slate-900">{dup.title}</span>
-                      <div className="mt-1 flex items-center gap-2">
+                      <span className="font-mono-label text-accent-ink mr-2">{dup.ticketId}</span>
+                      <span className="font-medium text-ink">{dup.title}</span>
+                      <div className="mt-1.5 flex items-center gap-2">
                         <StatusBadge status={dup.status} />
-                        <span className="text-xs text-slate-500">{dup.upvoteCount} upvotes</span>
+                        <span className="font-mono-label text-ink-3">{dup.upvoteCount} upvotes</span>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleUpvoteDuplicate(dup._id)}
-                      className="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-medium hover:bg-teal-700"
+                      className="px-3 py-1.5 text-xs font-medium mi-btn-primary"
                     >
                       Upvote Instead
                     </button>
@@ -222,12 +221,12 @@ export default function NewComplaint() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-2.5 rounded-lg bg-teal-600 text-white font-medium text-sm hover:bg-teal-700 disabled:opacity-50 transition"
+            className="w-full py-2.5 text-sm font-medium mi-btn-primary disabled:opacity-50"
           >
             {submitting ? 'Submitting Complaint...' : 'Submit Complaint'}
           </button>
         </form>
       </div>
-    </div>
+    </DashboardShell>
   );
 }

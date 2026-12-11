@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Clock, AlertTriangle } from 'lucide-react';
 
 function formatDuration(ms) {
   const totalMinutes = Math.max(1, Math.floor(Math.abs(ms) / 60000));
@@ -27,19 +28,20 @@ export default function SlaTimer({ slaDeadline, status, escalationLevel = 0, isE
   const isOverdue = diffMs < 0;
 
   return (
-    <div className="inline-flex items-center gap-2 text-xs font-medium">
+    <div className="inline-flex flex-wrap items-center gap-2 font-mono-label">
       <span
-        className={`px-2 py-0.5 rounded-md ${
+        className={`inline-flex items-center gap-1.5 px-2 py-0.5 border ${
           isOverdue
-            ? 'bg-red-50 text-red-700 border border-red-200'
-            : 'bg-teal-50 text-teal-700 border border-teal-200'
+            ? 'border-red-600/40 bg-red-600/10 text-red-700 dark:text-red-400'
+            : 'border-[var(--rule)] bg-paper-2 text-ink-2'
         }`}
       >
-        {isOverdue ? `Overdue by ${formatDuration(diffMs)}` : `Due in ${formatDuration(diffMs)}`}
+        {isOverdue ? <AlertTriangle className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
+        {isOverdue ? `Overdue ${formatDuration(diffMs)}` : `Due in ${formatDuration(diffMs)}`}
       </span>
       {isEscalated && (
-        <span className="px-2 py-0.5 rounded-md bg-red-600 text-white">
-          Escalated L{escalationLevel}
+        <span className="px-2 py-0.5 bg-accent text-white font-semibold">
+          ESC L{escalationLevel}
         </span>
       )}
     </div>

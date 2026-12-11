@@ -6,6 +6,7 @@ import {
   getWardsApi,
   updateUserStatusApi,
 } from '../../api/admin.api';
+import DashboardShell from '../../components/DashboardShell';
 import Loader from '../../components/Loader';
 
 export default function ManageOfficers() {
@@ -56,104 +57,112 @@ export default function ManageOfficers() {
     }
   };
 
-  if (loading) return <Loader label="Loading officers..." />;
-
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
-      <h1 className="text-2xl font-bold text-slate-900">Manage Ward Officers</h1>
+    <DashboardShell
+      tag="PERSONNEL"
+      title={`Manage Ward Officers (${officers.length})`}
+      subtitle="Create ward officers and activate or deactivate accounts."
+    >
+      {loading ? (
+        <Loader label="Loading officers..." />
+      ) : (
+        <>
+          <form
+            onSubmit={handleCreate}
+            className="mi-surface p-5 grid grid-cols-1 sm:grid-cols-5 gap-3"
+          >
+            <input
+              type="text"
+              placeholder="Officer Name"
+              required
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              className="px-3 py-2 text-sm mi-input"
+            />
+            <input
+              type="email"
+              placeholder="Email"
+              required
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              className="px-3 py-2 text-sm mi-input"
+            />
+            <input
+              type="password"
+              placeholder="Temp Password (6+)"
+              required
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              className="px-3 py-2 text-sm mi-input"
+            />
+            <select
+              required
+              value={form.wardId}
+              onChange={(e) => setForm({ ...form, wardId: e.target.value })}
+              className="px-3 py-2 text-sm mi-input"
+            >
+              <option value="">Select Ward</option>
+              {wards.map((w) => (
+                <option key={w._id} value={w._id}>
+                  #{w.number} — {w.name}
+                </option>
+              ))}
+            </select>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="px-4 py-2 text-xs font-medium mi-btn-primary disabled:opacity-50"
+            >
+              {submitting ? 'Creating...' : 'Create Officer'}
+            </button>
+          </form>
 
-      <form
-        onSubmit={handleCreate}
-        className="bg-white rounded-xl border border-slate-200 p-5 grid grid-cols-1 sm:grid-cols-5 gap-3"
-      >
-        <input
-          type="text"
-          placeholder="Officer Name"
-          required
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
-        />
-        <input
-          type="email"
-          placeholder="Email"
-          required
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
-        />
-        <input
-          type="password"
-          placeholder="Temp Password (6+)"
-          required
-          value={form.password}
-          onChange={(e) => setForm({ ...form, password: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
-        />
-        <select
-          required
-          value={form.wardId}
-          onChange={(e) => setForm({ ...form, wardId: e.target.value })}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
-        >
-          <option value="">Select Ward</option>
-          {wards.map((w) => (
-            <option key={w._id} value={w._id}>
-              #{w.number} — {w.name}
-            </option>
-          ))}
-        </select>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="px-4 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 disabled:opacity-50"
-        >
-          {submitting ? 'Creating...' : 'Create Officer'}
-        </button>
-      </form>
-
-      <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto">
-        <table className="w-full text-sm text-left">
-          <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
-            <tr>
-              <th className="px-4 py-3">Name</th>
-              <th className="px-4 py-3">Email</th>
-              <th className="px-4 py-3">Ward</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3">Action</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {officers.map((off) => (
-              <tr key={off._id} className="hover:bg-slate-50">
-                <td className="px-4 py-3 font-medium text-slate-900">{off.name}</td>
-                <td className="px-4 py-3 text-slate-600">{off.email}</td>
-                <td className="px-4 py-3">
-                  {off.ward ? `#${off.ward.number} ${off.ward.name}` : '—'}
-                </td>
-                <td className="px-4 py-3">
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-                      off.isActive ? 'bg-teal-50 text-teal-700' : 'bg-red-50 text-red-700'
-                    }`}
-                  >
-                    {off.isActive ? 'Active' : 'Inactive'}
-                  </span>
-                </td>
-                <td className="px-4 py-3">
-                  <button
-                    type="button"
-                    onClick={() => toggleStatus(off)}
-                    className="text-xs font-medium text-slate-700 underline hover:text-teal-700"
-                  >
-                    {off.isActive ? 'Deactivate' : 'Activate'}
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+          <div className="mi-surface overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-paper-2 border-b border-[var(--rule)] font-mono-label text-ink-2">
+                <tr>
+                  <th className="px-4 py-3">Name</th>
+                  <th className="px-4 py-3">Email</th>
+                  <th className="px-4 py-3">Ward</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--rule)]">
+                {officers.map((off) => (
+                  <tr key={off._id} className="hover:bg-paper-2/60">
+                    <td className="px-4 py-3 font-medium text-ink">{off.name}</td>
+                    <td className="px-4 py-3 text-ink-2">{off.email}</td>
+                    <td className="px-4 py-3">
+                      {off.ward ? `#${off.ward.number} ${off.ward.name}` : '—'}
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`px-2 py-0.5 font-mono-label border ${
+                          off.isActive
+                            ? 'border-emerald-600/40 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400'
+                            : 'border-red-600/40 bg-red-600/10 text-red-700 dark:text-red-400'
+                        }`}
+                      >
+                        {off.isActive ? 'Active' : 'Inactive'}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <button
+                        type="button"
+                        onClick={() => toggleStatus(off)}
+                        className="font-mono-label text-accent-ink hover:underline"
+                      >
+                        {off.isActive ? 'Deactivate' : 'Activate'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </DashboardShell>
   );
 }

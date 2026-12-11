@@ -6,8 +6,10 @@ import {
   getComplaintByIdApi,
   reopenComplaintApi,
 } from '../../api/complaints.api';
+import DashboardShell from '../../components/DashboardShell';
 import Loader from '../../components/Loader';
 import StatusBadge from '../../components/StatusBadge';
+import SlaTimer from '../../components/SlaTimer';
 import MapPicker from '../../components/MapPicker';
 import Timeline from '../../components/Timeline';
 import CommentsSection from '../../components/CommentsSection';
@@ -69,8 +71,8 @@ export default function ComplaintDetail() {
   if (!complaint) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12 text-center">
-        <p className="text-slate-600">Complaint not found or access denied.</p>
-        <Link to="/citizen/complaints" className="text-teal-700 underline text-sm mt-2 inline-block">
+        <p className="text-ink-2">Complaint not found or access denied.</p>
+        <Link to="/citizen/complaints" className="text-accent-ink underline text-sm mt-2 inline-block">
           Back to My Complaints
         </Link>
       </div>
@@ -80,55 +82,62 @@ export default function ComplaintDetail() {
   const [lng, lat] = complaint.location?.coordinates || [77.5946, 12.9716];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
-      <Link to="/citizen/complaints" className="text-sm text-teal-700 hover:underline">
-        ← Back to My Complaints
-      </Link>
-
-      <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <span className="text-xs font-mono text-slate-500">{complaint.ticketId}</span>
-            <h1 className="text-2xl font-bold text-slate-900 mt-0.5">{complaint.title}</h1>
-          </div>
+    <DashboardShell
+      tag={complaint.ticketId}
+      title={complaint.title}
+      subtitle={`Ward #${complaint.ward?.number} ${complaint.ward?.name} · ${complaint.category?.replace('_', ' ')}`}
+      actions={
+        <Link to="/citizen/complaints" className="px-3.5 py-2 text-xs font-medium mi-btn-secondary">
+          ← Back to My Complaints
+        </Link>
+      }
+    >
+      <div className="mi-surface p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <StatusBadge status={complaint.status} />
+          <SlaTimer
+            slaDeadline={complaint.slaDeadline}
+            status={complaint.status}
+            escalationLevel={complaint.escalationLevel}
+            isEscalated={complaint.isEscalated}
+          />
         </div>
 
-        <p className="text-slate-700 text-sm leading-relaxed">{complaint.description}</p>
+        <p className="text-ink-2 text-sm leading-relaxed">{complaint.description}</p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100 text-sm">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[var(--rule)] text-sm">
           <div>
-            <span className="text-slate-400 block text-xs">Category</span>
-            <span className="font-medium text-slate-800">{complaint.category?.replace('_', ' ')}</span>
+            <span className="font-mono-label text-[10px] text-ink-3 block">Category</span>
+            <span className="font-medium text-ink">{complaint.category?.replace('_', ' ')}</span>
           </div>
           <div>
-            <span className="text-slate-400 block text-xs">Ward</span>
-            <span className="font-medium text-slate-800">
+            <span className="font-mono-label text-[10px] text-ink-3 block">Ward</span>
+            <span className="font-medium text-ink">
               #{complaint.ward?.number} {complaint.ward?.name}
             </span>
           </div>
           <div>
-            <span className="text-slate-400 block text-xs">Assigned Officer</span>
-            <span className="font-medium text-slate-800">
+            <span className="font-mono-label text-[10px] text-ink-3 block">Assigned Officer</span>
+            <span className="font-medium text-ink">
               {complaint.assignedTo?.name || 'Pending Admin Assignment'}
             </span>
           </div>
           <div>
-            <span className="text-slate-400 block text-xs">Upvotes</span>
-            <span className="font-medium text-slate-800">{complaint.upvoteCount || 0}</span>
+            <span className="font-mono-label text-[10px] text-ink-3 block">Upvotes</span>
+            <span className="font-mono font-medium text-ink">{complaint.upvoteCount || 0}</span>
           </div>
         </div>
 
         {complaint.images?.length > 0 && (
-          <div className="pt-3 border-t border-slate-100">
-            <h2 className="text-sm font-semibold text-slate-800 mb-2">Submitted Photos</h2>
+          <div className="pt-4 border-t border-[var(--rule)]">
+            <h2 className="font-mono-label text-ink-2 mb-2">Submitted Photos</h2>
             <div className="flex flex-wrap gap-3">
               {complaint.images.map((img) => (
                 <a key={img.publicId} href={img.url} target="_blank" rel="noreferrer">
                   <img
                     src={img.url}
                     alt="Complaint evidence"
-                    className="h-28 w-28 object-cover rounded-lg border border-slate-200"
+                    className="h-28 w-28 object-cover border border-[var(--rule)]"
                   />
                 </a>
               ))}
@@ -137,12 +146,12 @@ export default function ComplaintDetail() {
         )}
 
         {complaint.resolutionImages?.length > 0 && (
-          <div className="pt-3 border-t border-slate-100">
-            <h2 className="text-sm font-semibold text-teal-800 mb-1">
+          <div className="pt-4 border-t border-[var(--rule)]">
+            <h2 className="font-mono-label text-accent-ink mb-1">
               After Photos (Proof of Fix)
             </h2>
             {complaint.resolutionNote && (
-              <p className="text-sm text-slate-600 mb-2">Note: {complaint.resolutionNote}</p>
+              <p className="text-sm text-ink-2 mb-2">Note: {complaint.resolutionNote}</p>
             )}
             <div className="flex flex-wrap gap-3">
               {complaint.resolutionImages.map((img) => (
@@ -150,7 +159,7 @@ export default function ComplaintDetail() {
                   <img
                     src={img.url}
                     alt="Resolution proof"
-                    className="h-28 w-28 object-cover rounded-lg border border-teal-200"
+                    className="h-28 w-28 object-cover border border-accent"
                   />
                 </a>
               ))}
@@ -159,14 +168,14 @@ export default function ComplaintDetail() {
         )}
 
         {complaint.rating && (
-          <div className="pt-3 border-t border-slate-100 text-sm text-emerald-700 font-medium">
+          <div className="pt-4 border-t border-[var(--rule)] font-mono-label text-emerald-700 dark:text-emerald-400">
             Citizen Rating: {'★'.repeat(complaint.rating)}
             {'☆'.repeat(5 - complaint.rating)} ({complaint.rating}/5)
           </div>
         )}
 
-        <div className="pt-3 border-t border-slate-100">
-          <h2 className="text-sm font-semibold text-slate-800 mb-2">
+        <div className="pt-4 border-t border-[var(--rule)]">
+          <h2 className="font-mono-label text-ink-2 mb-2">
             Location {complaint.address ? `— ${complaint.address}` : ''}
           </h2>
           <MapPicker lat={lat} lng={lng} readOnly height="220px" />
@@ -174,18 +183,18 @@ export default function ComplaintDetail() {
       </div>
 
       {complaint.status === 'RESOLVED' && (
-        <div className="bg-teal-50 rounded-xl border border-teal-200 p-6 space-y-4">
-          <h2 className="text-lg font-semibold text-teal-900">
+        <div className="border border-accent bg-paper-2 p-6 space-y-4">
+          <h2 className="font-display text-lg font-semibold text-ink">
             Officer marked this issue as Resolved — please verify
           </h2>
 
           <div className="flex flex-wrap items-center gap-4">
-            <label className="text-sm font-medium text-teal-900">
+            <label className="font-mono-label text-ink-2">
               Rate the fix:
               <select
                 value={rating}
                 onChange={(e) => setRating(Number(e.target.value))}
-                className="ml-2 rounded-lg border border-teal-300 bg-white px-3 py-1.5 text-sm"
+                className="ml-2 px-3 py-1.5 text-sm mi-input"
               >
                 {[5, 4, 3, 2, 1].map((r) => (
                   <option key={r} value={r}>
@@ -198,33 +207,33 @@ export default function ComplaintDetail() {
               type="button"
               disabled={submitting}
               onClick={handleClose}
-              className="px-4 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 disabled:opacity-50"
+              className="px-4 py-2 text-xs font-medium mi-btn-primary disabled:opacity-50"
             >
               Confirm & Close
             </button>
             <button
               type="button"
               onClick={() => setShowReopen((prev) => !prev)}
-              className="px-4 py-2 rounded-lg border border-red-300 text-red-700 bg-white text-sm font-medium hover:bg-red-50"
+              className="px-4 py-2 text-xs font-medium border border-red-600/50 text-red-700 dark:text-red-400 hover:bg-red-600/10"
             >
               Not Fixed? Reopen
             </button>
           </div>
 
           {showReopen && (
-            <form onSubmit={handleReopen} className="pt-3 border-t border-teal-200 space-y-3">
+            <form onSubmit={handleReopen} className="pt-3 border-t border-[var(--rule)] space-y-3">
               <input
                 type="text"
                 required
                 placeholder="Explain what is still not fixed..."
                 value={reopenReason}
                 onChange={(e) => setReopenReason(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+                className="w-full px-3.5 py-2 text-sm mi-input"
               />
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700 disabled:opacity-50"
+                className="px-4 py-2 text-xs font-medium bg-red-600 text-white hover:bg-red-700 disabled:opacity-50"
               >
                 Submit Reopen Request
               </button>
@@ -235,10 +244,10 @@ export default function ComplaintDetail() {
 
       <CommentsSection complaintId={complaint._id} />
 
-      <div className="bg-white rounded-xl border border-slate-200 p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Status Timeline</h2>
+      <div className="mi-surface p-6">
+        <h2 className="font-display text-lg font-semibold text-ink mb-4">Status Timeline</h2>
         <Timeline history={complaint.history} />
       </div>
-    </div>
+    </DashboardShell>
   );
 }

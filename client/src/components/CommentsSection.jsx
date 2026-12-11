@@ -31,22 +31,24 @@ export default function CommentsSection({ complaintId }) {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-      <h2 className="text-lg font-semibold text-slate-900">Comments ({comments.length})</h2>
+    <div className="mi-surface p-6 space-y-4">
+      <h2 className="font-display text-lg font-semibold text-ink">
+        Comments ({comments.length})
+      </h2>
 
       {comments.length === 0 ? (
-        <p className="text-sm text-slate-500">No comments yet.</p>
+        <p className="text-sm text-ink-3">No comments yet.</p>
       ) : (
         <ul className="space-y-3">
           {comments.map((c) => (
-            <li key={c._id} className="rounded-lg bg-slate-50 border border-slate-100 p-3">
-              <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-                <span className="font-semibold text-slate-700 capitalize">
-                  {c.author?.name || 'User'} ({c.role})
+            <li key={c._id} className="mi-surface-2 p-3.5">
+              <div className="flex items-center justify-between font-mono-label text-ink-3 mb-1">
+                <span className="text-ink">
+                  {c.author?.name || 'User'} · {c.role}
                 </span>
                 <span>{new Date(c.createdAt).toLocaleString()}</span>
               </div>
-              <p className="text-sm text-slate-800">{c.text}</p>
+              <p className="text-sm text-ink-2">{c.text}</p>
             </li>
           ))}
         </ul>
@@ -59,12 +61,12 @@ export default function CommentsSection({ complaintId }) {
           placeholder="Write a comment or update..."
           value={text}
           onChange={(e) => setText(e.target.value)}
-          className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          className="flex-1 px-3 py-2 text-sm mi-input"
         />
         <button
           type="submit"
           disabled={submitting || !text.trim()}
-          className="px-4 py-2 rounded-lg bg-teal-600 text-white text-sm font-medium hover:bg-teal-700 disabled:opacity-50"
+          className="px-4 py-2 text-xs font-medium mi-btn-primary disabled:opacity-50"
         >
           {submitting ? 'Posting...' : 'Post'}
         </button>
