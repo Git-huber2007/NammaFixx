@@ -1,5 +1,10 @@
 # NammaFix
 
+[![CI](https://github.com/Git-huber2007/NammaFixx/actions/workflows/ci.yml/badge.svg)](https://github.com/Git-huber2007/NammaFixx/actions/workflows/ci.yml)
+[![Live App](https://img.shields.io/badge/Live-Vercel-17140f?logo=vercel)](https://nammafixx.vercel.app)
+[![Backend API](https://img.shields.io/badge/API-Render-0f766e?logo=render)](https://nammafixx.onrender.com/api/health)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e8481f.svg)](LICENSE)
+
 > **Report it. Track it. Get it fixed.**
 
 A full-stack MERN civic complaint tracker for Bangalore (BBMP) with ward-based auto-assignment, category SLA deadlines, automatic 15-minute escalation, proof-of-fix photo verification, geospatial duplicate detection, and a public Ward  Scorecard.
