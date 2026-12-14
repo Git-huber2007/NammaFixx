@@ -2,7 +2,7 @@
 
 > **Report it. Track it. Get it fixed.**
 
-A full-stack MERN civic complaint tracker for Bangalore (BBMP) with ward-based auto-assignment, category SLA deadlines, automatic 15-minute escalation, proof-of-fix photo verification, geospatial duplicate detection, and a public Ward Scorecard.
+A full-stack MERN civic complaint tracker for Bangalore (BBMP) with ward-based auto-assignment, category SLA deadlines, automatic 15-minute escalation, proof-of-fix photo verification, geospatial duplicate detection, and a public Ward  Scorecard.
 
 ---
 
