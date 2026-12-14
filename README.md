@@ -10,15 +10,15 @@ A full-stack MERN civic complaint tracker for Bangalore (BBMP) with ward-based a
 - **Frontend (Vercel):** https://nammafixx.vercel.app
 - **Backend API (Render):** https://nammafixx.onrender.com
 - **Health Check:** https://nammafixx.onrender.com/api/health → `{ "status": "ok" }`
-- **Interactive System Architecture (Archify):** [docs/architecture.html](docs/architecture.html) · [View Live Preview](https://htmlpreview.github.io/?https://github.com/Git-huber2007/NammaFixx/blob/main/docs/architecture.html)
+- **Interactive System Architecture (Live):** https://nammafixx.vercel.app/architecture.html · [docs/architecture.html](docs/architecture.html)
 
 ---
 
 ## System Architecture
 
-[![NammaFix System Architecture](docs/architecture.png)](https://htmlpreview.github.io/?https://github.com/Git-huber2007/NammaFixx/blob/main/docs/architecture.html)
+[![NammaFix System Architecture](docs/architecture.png)](https://nammafixx.vercel.app/architecture.html)
 
-*Click the diagram above to open the interactive Archify view (guided views, source links, zoom & pan).*
+*Click the diagram above to open the **live interactive** Archify view on Vercel (guided views, source links, animated trace, zoom & pan).*
 
 ---
 
