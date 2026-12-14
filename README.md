@@ -130,3 +130,8 @@ All seeded accounts use password: **`Password@123`**
 | **Front-End Developer** | **Saagnik Dey** | Citizen, officer and admin pages, maps, charts, scorecard UI |
 | **Back-End Developer** | **Pranav Ku** | Models, auth and RBAC, complaint service, status machine, SLA cron |
 | **Tester / Deployer** | **Sujan Prakash Naik** | Repo integration, test suite, CI, deployment, production fixes, UI extras |
+
+
+## Contributors
+
+Built collaboratively by the RESQNET project team.
