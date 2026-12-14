@@ -114,10 +114,10 @@ All seeded accounts use password: **`Password@123`**
 ---
 
 ## Team & Roles (CIA3)
-| Role | Responsibilities |
-|---|---|
-| **Scrum Master** | Sprint planning, board tracking, repo & README |
-| **Pre-Development Lead** | Requirements, ward seed data, design & architecture |
-| **Front-End Developer** | React 18 UI, Tailwind, Leaflet maps, Recharts |
-| **Back-End Developer** | Express API, Mongoose models, RBAC, SLA cron |
-| **Tester / Deployer** | Jest/Supertest suite, Postman, CI, Render/Vercel deploy |
+| Role | Member (GitHub) | Responsibilities |
+|---|---|---|
+| **Scrum Master** | *TBD* | Sprint planning, board tracking, PR reviews, repo & README |
+| **Pre-Development Lead** | *TBD* | SRS, market research, 198-ward seed data, design & architecture |
+| **Front-End Developer** | *TBD* | React 18 UI, Tailwind, Leaflet maps, Recharts, EN/ಕನ್ನಡ i18n, PWA |
+| **Back-End Developer** | *TBD* | Express API, Mongoose models, RBAC, Cloudinary uploads, SLA cron & Nodemailer alerts |
+| **Tester / Deployer** | **@Git-huber2007** | Jest/Supertest (53 tests), Postman, GitHub Actions CI, Render/Vercel/Atlas deploy, live E2E testing |
