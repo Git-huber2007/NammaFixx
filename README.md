@@ -14,6 +14,14 @@ A full-stack MERN civic complaint tracker for Bangalore (BBMP) with ward-based a
 
 ---
 
+## System Architecture
+
+[![NammaFix System Architecture](docs/architecture.png)](https://htmlpreview.github.io/?https://github.com/Git-huber2007/NammaFixx/blob/main/docs/architecture.html)
+
+*Click the diagram above to open the interactive Archify view (guided views, source links, zoom & pan).*
+
+---
+
 ## Tech Stack
 - **Frontend:** React 18, Vite, Tailwind CSS, React Router v6, Axios (`withCredentials: true`), React-Leaflet + OpenStreetMap, Recharts, React Hot Toast
 - **Backend:** Node.js, Express.js, MongoDB Atlas, Mongoose, `bcryptjs` (12 rounds), `jsonwebtoken` (httpOnly cookie), `express-validator`, `helmet`, `cors`, `express-rate-limit`, `express-mongo-sanitize`, `multer` + Cloudinary, `node-cron`
