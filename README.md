@@ -146,7 +146,7 @@ All seeded accounts use password: **`Password@123`**
 | **Scrum Master** | **B Nanda Vamsi Krishna Reddy** | Sprint plan, task board, stand-up records, retrospectives, README updates, `app.js` fix |
 | **Pre-Development Lead** | **Vikas** | SRS, market research, competitor analysis, 198-ward dataset, README role update |
 | **Front-End Developer** | **Saagnik Dey** | Citizen, officer and admin pages, maps, charts, scorecard UI |
-| **Back-End Developer** | **Pranav Ku** | Models, auth and RBAC, complaint service, status machine, SLA cron |
+| **Back-End Developer** | **Pranav KU** | Models, auth and RBAC, complaint service, status machine, SLA cron |
 | **Tester / Deployer** | **Sujan Prakash Naik** | Repo integration, test suite, CI, deployment, production fixes, UI extras |
 
 
