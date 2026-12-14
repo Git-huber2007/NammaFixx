@@ -123,10 +123,10 @@ All seeded accounts use password: **`Password@123`**
 ---
 
 ## Team & Roles (CIA3)
-| Role | Member (GitHub) | Responsibilities |
-|---|---|---|
-| **Scrum Master** | *TBD* | Sprint planning, board tracking, PR reviews, repo & README |
-| **Pre-Development Lead** | **@nandureddy10502**, **@vikasawatade1905-genai** | SRS, market research, 198-ward seed data, design & architecture |
-| **Front-End Developer** | *TBD* | React 18 UI, Tailwind, Leaflet maps, Recharts, EN/ಕನ್ನಡ i18n, PWA |
-| **Back-End Developer** | *TBD* | Express API, Mongoose models, RBAC, Cloudinary uploads, SLA cron & Nodemailer alerts |
-| **Tester / Deployer** | **@Git-huber2007** | Jest/Supertest (53 tests), Postman, GitHub Actions CI, Render/Vercel/Atlas deploy, live E2E testing |
+| Member | Role | Major deliverables | Commits | PRs Raised / Reviewed | Contribution (%) |
+|---|---|---|---:|---:|---:|
+| **B Nanda Vamsi Krishna Reddy** (`@nandureddy10502`) | **Scrum Master** | Sprint plan, task board, stand-up records, retrospectives, README updates, `app.js` fix | 3 | 0 / 0 | 20% |
+| **Vikas** (`@vikasawatade1905-genai`) | **Pre-Development Lead** | SRS, market research, competitor analysis, 198-ward dataset, README role update | 1 | 0 / 0 | 20% |
+| **Saagnik Dey** | **Front-End Developer** | Citizen, officer and admin pages, maps, charts, scorecard UI | 0 | 0 / 0 | 20% |
+| **Pranav Ku** | **Back-End Developer** | Models, auth and RBAC, complaint service, status machine, SLA cron | 0 | 0 / 0 | 20% |
+| **Sujan Prakash Naik** (`@Git-huber2007`) | **Tester / Deployer** | Repo integration, test suite, CI, deployment, production fixes, UI extras | 19 | 0 / 0 | 20% |
