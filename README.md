@@ -117,7 +117,7 @@ All seeded accounts use password: **`Password@123`**
 | Role | Member (GitHub) | Responsibilities |
 |---|---|---|
 | **Scrum Master** | *TBD* | Sprint planning, board tracking, PR reviews, repo & README |
-| **Pre-Development Lead** | *TBD* | SRS, market research, 198-ward seed data, design & architecture |
+| **Pre-Development Lead** | **@nandureddy10502** | SRS, market research, 198-ward seed data, design & architecture |
 | **Front-End Developer** | *TBD* | React 18 UI, Tailwind, Leaflet maps, Recharts, EN/ಕನ್ನಡ i18n, PWA |
 | **Back-End Developer** | *TBD* | Express API, Mongoose models, RBAC, Cloudinary uploads, SLA cron & Nodemailer alerts |
 | **Tester / Deployer** | **@Git-huber2007** | Jest/Supertest (53 tests), Postman, GitHub Actions CI, Render/Vercel/Atlas deploy, live E2E testing |
