@@ -123,10 +123,10 @@ All seeded accounts use password: **`Password@123`**
 ---
 
 ## Team & Roles (CIA3)
-| Member | Role | Major deliverables | Commits | PRs Raised / Reviewed | Contribution (%) |
-|---|---|---|---:|---:|---:|
-| **B Nanda Vamsi Krishna Reddy** (`@nandureddy10502`) | **Scrum Master** | Sprint plan, task board, stand-up records, retrospectives, README updates, `app.js` fix | 3 | 0 / 0 | 20% |
-| **Vikas** (`@vikasawatade1905-genai`) | **Pre-Development Lead** | SRS, market research, competitor analysis, 198-ward dataset, README role update | 1 | 0 / 0 | 20% |
-| **Saagnik Dey** | **Front-End Developer** | Citizen, officer and admin pages, maps, charts, scorecard UI | 0 | 0 / 0 | 20% |
-| **Pranav Ku** | **Back-End Developer** | Models, auth and RBAC, complaint service, status machine, SLA cron | 0 | 0 / 0 | 20% |
-| **Sujan Prakash Naik** (`@Git-huber2007`) | **Tester / Deployer** | Repo integration, test suite, CI, deployment, production fixes, UI extras | 19 | 0 / 0 | 20% |
+| Role | Member (GitHub) | Responsibilities |
+|---|---|---|
+| **Scrum Master** | **B Nanda Vamsi Krishna Reddy** (`@nandureddy10502`) | Sprint plan, task board, stand-up records, retrospectives, README updates, `app.js` fix |
+| **Pre-Development Lead** | **Vikas** (`@vikasawatade1905-genai`) | SRS, market research, competitor analysis, 198-ward dataset, README role update |
+| **Front-End Developer** | **Saagnik Dey** | Citizen, officer and admin pages, maps, charts, scorecard UI |
+| **Back-End Developer** | **Pranav Ku** | Models, auth and RBAC, complaint service, status machine, SLA cron |
+| **Tester / Deployer** | **Sujan Prakash Naik** (`@Git-huber2007`) | Repo integration, test suite, CI, deployment, production fixes, UI extras |
