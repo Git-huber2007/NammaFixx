@@ -7,7 +7,20 @@
 
 > **Report it. Track it. Get it fixed.**
 
-A full-stack MERN civic complaint tracker for Bangalore (BBMP) with ward-based auto-assignment, category SLA deadlines, automatic 15-minute escalation, proof-of-fix photo verification, geospatial duplicate detection, and a public Ward  Scorecard.
+![NammaFix 3D Bengaluru Civic Diorama](docs/assets/nammafix-hero-3d.jpg)
+
+A full-stack MERN civic complaint tracker for Bangalore (BBMP) with ward-based auto-assignment, category SLA deadlines, automatic 15-minute escalation, proof-of-fix photo verification, geospatial duplicate detection, and a public Ward Scorecard.
+
+---
+
+## How It Works
+
+![NammaFix 4-Stage 3D Resolution Workflow](docs/assets/nammafix-workflow-3d.jpg)
+
+1. **Pin & Report** — Citizens drop a map pin with a photo (auto-checked for 50m nearby duplicates).
+2. **Ward SLA Timer** — Auto-assigned to the ward officer with a guaranteed `24h–96h` deadline.
+3. **Auto-Escalation** — Missed deadlines escalate automatically (`L0 → L1 → L2`) every 15 minutes.
+4. **Proof of Fix** — Officer uploads an after-photo; citizen confirms with a 1–5★ rating or reopens.
 
 ---
 
