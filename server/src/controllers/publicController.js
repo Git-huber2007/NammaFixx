@@ -1,5 +1,6 @@
 const asyncHandler = require('../utils/asyncHandler');
 const analyticsService = require('../services/analyticsService');
+const botService = require('../services/botService');
 
 const getScorecard = asyncHandler(async (req, res) => {
   const scorecard = await analyticsService.getPublicScorecard();
@@ -21,4 +22,12 @@ const getHeatmap = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: { points } });
 });
 
-module.exports = { getScorecard, getStats, trackTicket, getHeatmap };
+const askBot = asyncHandler(async (req, res) => {
+  const result = await botService.generateBotReply({
+    message: req.body?.message,
+    lang: req.body?.lang,
+  });
+  res.status(200).json({ success: true, data: result });
+});
+
+module.exports = { getScorecard, getStats, trackTicket, getHeatmap, askBot };

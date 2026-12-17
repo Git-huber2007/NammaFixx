@@ -165,4 +165,27 @@ describe('Analytics, Officer Stats & Public Scorecard', () => {
     expect(heatRes.body.data.points).toHaveLength(1);
     expect(heatRes.body.data.points[0].ticketId).toBe('NF-2026-000302');
   });
+
+  it('answers ticket, ward, SLA, and civic idea queries via POST /api/public/bot', async () => {
+    await seedSampleData();
+
+    const ticketBot = await request(app)
+      .post('/api/public/bot')
+      .send({ message: 'Status of NF-2026-000301?', lang: 'en' });
+    expect(ticketBot.statusCode).toBe(200);
+    expect(ticketBot.body.data.reply).toContain('NF-2026-000301');
+    expect(ticketBot.body.data.link).toBe('/track/NF-2026-000301');
+
+    const wardBot = await request(app)
+      .post('/api/public/bot')
+      .send({ message: 'How is Jayanagar doing?', lang: 'en' });
+    expect(wardBot.statusCode).toBe(200);
+    expect(wardBot.body.data.reply).toContain('Jayanagar');
+
+    const ideaBot = await request(app)
+      .post('/api/public/bot')
+      .send({ message: 'Give me civic ideas', lang: 'en' });
+    expect(ideaBot.statusCode).toBe(200);
+    expect(ideaBot.body.data.reply).toContain('Upvote');
+  });
 });

@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import Navbar from './components/Navbar';
 import ShortcutHelpModal from './components/ShortcutHelpModal';
+import CivicBotWidget from './components/CivicBotWidget';
 import ProtectedRoute from './components/ProtectedRoute';
 import Landing from './pages/public/Landing';
 import Scorecard from './pages/public/Scorecard';
@@ -28,6 +29,7 @@ function App() {
       <Toaster position="top-right" />
       <Navbar />
       <ShortcutHelpModal />
+      <CivicBotWidget />
       <main className="flex-1">
         <Routes>
             {/* Public routes */}
